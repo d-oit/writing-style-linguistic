@@ -1,0 +1,4 @@
+interface:
+  display_name: "Linguistic Writing Style"
+  short_description: "Analyse and apply an evidence-based English writing style"
+  default_prompt: "Analyse my writing style from the supplied corpus, keep registers separate, and support every hard rule with verbatim evidence. When drafting, use the documented positive constructions and return only the finished text unless I ask for an explanation."
