@@ -1,0 +1,60 @@
+# writing-style-linguistic
+
+An evidence-based linguistic writing-style skill for AI agents. Build a register-aware profile from an author's own English corpus, then draft or revise text using documented patterns rather than generic tone imitation.
+
+**Version 1.0.0** · License: CC-BY-4.0.
+
+## What it does
+
+- **Analyse:** classify source provenance, separate registers, and document constructions with verbatim evidence.
+- **Write:** create new text using positive, evidenced patterns at their observed dosage.
+- **Update:** promote observations to hard rules only after repeated support from reliable samples.
+
+Every rule includes communicative function, verbatim examples, scope, dosage, and counterexamples. A list of things to avoid never replaces the positive profile.
+
+## Installation
+
+```bash
+npx skills add d-oit/writing-style-linguistic --yes
+```
+
+Alternatively, copy `SKILL.md`, `references/`, `agents/`, and `evals/` into your skills workspace.
+
+No API keys or external services are required.
+
+## Layout
+
+```
+SKILL.md
+references/
+  corpus-preparation.md
+  analysis-methodology.md
+  style-profile-template.md
+  register-template.md
+  review-checklist.md
+agents/openai.yaml
+evals/
+  config.yml
+  evals.json
+  files/corpus/
+```
+
+## Use
+
+1. Supply attributable writing samples with provenance metadata.
+2. Have the agent read the references in the order specified by `SKILL.md`.
+3. Generate `corpus-index.md`, `style-profile.md`, `registers.md`, and `review-checklist.md`.
+4. For new writing, choose the correct register and apply positive constructions without copying source sentences.
+5. Update the profile only when repeated evidence supports a rule.
+
+## English-specific scope
+
+The profile explicitly records English variety (US, UK, Canadian, Australian, or another requested variety), spelling, punctuation, tense/aspect, modality, voice, clause patterns, information structure, and pragmatic choices.
+
+## Evaluation
+
+Use the repeatable cases in `evals/evals.json` and the validators documented for your agent platform. Evaluation output should include the corpus revision, skill revision, validator version, and limitations.
+
+## License
+
+CC-BY-4.0 — see `LICENSE`.
