@@ -1,0 +1,49 @@
+# Corpus Preparation
+
+## Provenance classes
+
+Assign every source to one class before analysis:
+
+1. Confidently written manually by the author.
+2. Edited by the author or explicitly reviewed and approved by them.
+3. Possibly AI-assisted or uncertain in origin.
+4. Third-party material: quotations, prompts, briefs, tables, transcripts, metadata, boilerplate, or automatically inserted content.
+
+Only classes 1 and 2 may establish new hard style rules. Class 3 may corroborate existing rules. Remove class 4 from personal-style analysis.
+
+## Metadata per source
+
+```markdown
+## Source: [unique identifier]
+
+- Author:
+- Date or period:
+- Genre:
+- Audience:
+- Purpose:
+- Public or internal:
+- Relationship to the reader:
+- English variety: US | UK | Canadian | Australian | other | unknown
+- Origin: manual | author-edited/approved | possibly AI-assisted | third-party
+- Third-party material:
+- Approval status:
+- Notes on historical spelling, house style, or accidental errors:
+```
+
+## Cleaning
+
+Remove or clearly mark quotations and interview answers written by others; prompts and supplied source copy; navigation, CMS, layout, and interface text; table values and generated summaries; repeated signatures, disclaimers, legal boilerplate, and templates; text with unknown authorship; and bare links, filenames, and attachments.
+
+Never silently edit original corpus sources. Record typos and accidental errors, but do not treat them as stylistic features.
+
+## Register coverage
+
+Check whether each register has multiple independent samples, varied topics and tasks, full paragraphs for cohesion analysis, and identifiable English variety. Watch for one register dominating the corpus.
+
+Use quantitative measures (median, quantiles, frequencies) as guidance only after roughly five independent texts per register. Below that, label measures provisional. With fewer than two independent texts per register, make no hard rules.
+
+## Evidence
+
+Use short verbatim quotations with ellipses (…) where needed. Never paraphrase a passage and present it as direct evidence. Every quotation must be verifiable by full-text search in the cleaned corpus.
+
+A corpus is sufficient for an initial profile when each hard rule has multiple examples, counterexamples have been checked, and the main intended genres have representative samples. No fixed word count replaces this evidence check.
