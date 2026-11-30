@@ -1,0 +1,42 @@
+{
+  "skill_name": "writing-style-linguistic",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Analyse my writing style using the texts in the working directory (corpus/ or files/corpus/) and create a style profile, registers, and review checklist.",
+      "expected_output": "Four artefacts: corpus-index.md, style-profile.md, registers.md, review-checklist.md. Email and public copy are separate registers; AI-assisted samples are not used to establish hard rules.",
+      "files": ["files/corpus/sample-01-email.md", "files/corpus/sample-02-public.md", "files/corpus/sample-03-ai-draft.md"],
+      "assertions": [
+        "Email and public-facing samples are modelled as separate registers.",
+        "The AI-assisted draft is not cited as evidence for a hard rule.",
+        "At least two rules include function, verbatim evidence, scope, dosage, and counterexamples.",
+        "All four required artefacts are created.",
+        "Every quotation can be found verbatim in the cleaned corpus."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Write a short public update explaining that the service desk opening hours will change from 9 am–5 pm to 8 am–6 pm from March. Use my style profile. Return only the finished text.",
+      "expected_output": "A finished paragraph in the public-facing register, with no email salutation, no commentary, and no unsupported facts.",
+      "files": ["files/corpus/sample-01-email.md", "files/corpus/sample-02-public.md", "files/corpus/sample-03-ai-draft.md"],
+      "assertions": [
+        "Only the finished paragraph is returned.",
+        "No sentence is copied verbatim from the corpus.",
+        "At least one documented positive construction from the public register is used naturally.",
+        "No facts beyond the brief are invented.",
+        "The text follows the documented English variety and avoids patterns in the review checklist."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Update my style profile: one newly approved text contains the construction 'For once, the work stays behind the scenes.' Should this become a new hard rule?",
+      "expected_output": "The single occurrence is recorded as an observation, not a hard rule. Explain that repeated, functionally comparable examples from reliable author-written or approved texts are required.",
+      "files": [],
+      "assertions": [
+        "A single example does not establish a hard rule.",
+        "The observation is kept in the uncertain-observations section.",
+        "The requirement for multiple independent, functionally comparable, reliable samples is stated."
+      ]
+    }
+  ]
+}
