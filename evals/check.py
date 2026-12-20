@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Static checks for the writing-style-linguistic evals.
+
+No model calls and no network. It verifies that evals/evals.json is
+well-formed, that every fixture it names exists, that each case's premise
+holds in the fixtures, and that every quotation in the profile fixtures is a
+contiguous verbatim span of the source it cites.
+
+Usage: python3 evals/check.py [--root PATH]
+Exit code 0 when every check passes.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+QUOTE = re.compile(r'"([^"]+)"\s*\(([^()\s]+\.md)\)')
+HARD_RULE = "Confidence: hard rule"
+REQUIRED_RULE_FIELDS = (
+    "Communicative function:",
+    "Scope and register:",
+    "Dosage / observed range:",
+    "Counterexamples:",
+)
+
+
+class Report:
+    def __init__(self) -> None:
+        self.failures: list[str] = []
+        self.passes = 0
+
+    def check(self, ok: bool, label: str, detail: str = "") -> bool:
+        if ok:
+            self.passes += 1
+        else:
+            self.failures.append(f"{label}{': ' + detail if detail else ''}")
+        return ok
+
+    def finish(self) -> int:
+        for failure in self.failures:
+            print(f"FAIL {failure}")
+        print(f"{self.passes} passed, {len(self.failures)} failed")
+        return 0 if not self.failures else 1
+
+
+def provenance(text: str) -> str:
+    """Return 'reliable' for class 1/2 sources, 'uncertain' otherwise."""
+    for line in text.splitlines():
+        if line.startswith("Provenance:"):
+            value = line.split(":", 1)[1].strip().lower()
+            if "possibly ai" in value or "not author-approved" in value or "uncertain" in value:
+                return "uncertain"
+            return "reliable"
+    return "uncertain"
+
+
+def register(text: str) -> str:
+    for line in text.splitlines():
+        if line.startswith("Register:"):
+            value = line.split(":", 1)[1].strip().lower()
+            if "email" in value:
+                return "email"
+            if "public" in value:
+                return "public"
+            return value
+    return "unknown"
+
+
+def reliable_by_register(samples: list[Path]) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for path in samples:
+        text = path.read_text(encoding="utf-8")
+        if provenance(text) == "reliable":
+            counts[register(text)] = counts.get(register(text), 0) + 1
+    return counts
+
+
+def rule_blocks(profile: str) -> list[str]:
+    blocks = re.split(r"^### ", profile, flags=re.MULTILINE)[1:]
+    return ["### " + block for block in blocks]
+
+
+def hard_rules(profile: str) -> list[str]:
+    return [block for block in rule_blocks(profile) if HARD_RULE in block]
+
+
+def quotations(path: Path) -> list[tuple[str, str]]:
+    found = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        for quote, source in QUOTE.findall(line):
+            found.append((quote, source))
+    return found
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
+    root = parser.parse_args().root
+    evals_dir = root / "evals"
+    report = Report()
+
+    try:
+        spec = json.loads((evals_dir / "evals.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"FAIL evals/evals.json is not valid JSON: {exc}")
+        return 1
+
+    cases = spec.get("evals", [])
+    by_id = {case.get("id"): case for case in cases}
+    report.check(spec.get("skill_name") == "writing-style-linguistic", "skill_name")
+    report.check(len(by_id) == len(cases), "case ids are unique")
+    report.check(all(isinstance(i, int) for i in by_id), "case ids are integers")
+
+    for case in cases:
+        cid = case.get("id")
+        report.check(bool(case.get("prompt")), f"case {cid} has a prompt")
+        report.check(bool(case.get("expected_output")), f"case {cid} has an expected_output")
+        report.check(bool(case.get("assertions")), f"case {cid} has assertions")
+        for name in case.get("files", []):
+            report.check((evals_dir / name).is_file(), f"case {cid} fixture exists", name)
+
+    corpus = sorted((evals_dir / "files" / "corpus").glob("*.md"))
+    profile_dir = evals_dir / "files" / "profile"
+    counts = reliable_by_register([p for p in corpus if p.name in {
+        "sample-01-email.md", "sample-02-public.md", "sample-03-ai-draft.md"}])
+
+    # Case 1 is a sparse-corpus test: no register may qualify for a hard rule.
+    if 1 in by_id:
+        report.check(all(n < 2 for n in counts.values()),
+                     "case 1 premise: no register has two reliable texts", str(counts))
+        assertion = " ".join(by_id[1]["assertions"]).lower()
+        report.check("no hard rules" in assertion, "case 1 asserts no hard rules")
+
+    # Case 4 is the positive counterpart: one register with two or more texts.
+    if 4 in by_id:
+        email = [p for p in corpus if p.name in {"sample-04-email.md", "sample-05-email.md"}]
+        email_counts = reliable_by_register(email)
+        report.check(email_counts.get("email", 0) >= 2,
+                     "case 4 premise: email register has two reliable texts", str(email_counts))
+        shared = "Provided "
+        report.check(sum(p.read_text(encoding="utf-8").count(shared) > 0 for p in email) == 2,
+                     "case 4 premise: both email sources share the construction")
+        report.check(any("if the team prefers it" in p.read_text(encoding="utf-8") for p in email),
+                     "case 4 premise: trailing-if counterexample is attested")
+
+    profile_path = profile_dir / "style-profile.md"
+    profile = profile_path.read_text(encoding="utf-8") if profile_path.is_file() else ""
+    rules = hard_rules(profile)
+
+    # Case 2 grades a documented public-register rule.
+    if 2 in by_id:
+        public_rules = [r for r in rules if "public-facing update" in r]
+        report.check(bool(public_rules), "case 2 premise: a public-register hard rule exists")
+        report.check(all(len(QUOTE.findall(r)) >= 2 for r in public_rules),
+                     "case 2 premise: the public rule quotes two examples")
+        report.check((profile_dir / "public-02.md").is_file(),
+                     "case 2 premise: an approved public sample exists")
+
+    # Case 3 starts from a profile with no prior support for its construction.
+    if 3 in by_id:
+        construction = "For once, the work stays behind the scenes."
+        report.check(not any(construction in r for r in rules),
+                     "case 3 premise: construction is not an existing hard rule")
+        report.check("## Uncertain observations" in profile,
+                     "case 3 premise: profile has an Uncertain observations section")
+
+    for field in REQUIRED_RULE_FIELDS:
+        report.check(all(field in r for r in rules), f"every hard rule states {field.rstrip(':')}")
+    report.check(all(not re.search(r"Counterexamples:\s*$", r, re.MULTILINE) for r in rules),
+                 "every hard rule has a counterexample entry")
+
+    for path in sorted(profile_dir.glob("*.md")):
+        for quote, source in quotations(path):
+            target = next((p for p in (evals_dir / "files" / "corpus" / source,
+                                      profile_dir / source) if p.is_file()), None)
+            if not report.check(target is not None, f"{path.name} cites a known source", source):
+                continue
+            report.check(quote in target.read_text(encoding="utf-8"),
+                         f"{path.name}: quotation is a contiguous span of {source}",
+                         quote if len(quote) <= 60 else quote[:57] + "...")
+
+    return report.finish()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

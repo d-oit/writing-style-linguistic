@@ -60,7 +60,8 @@
       "files": ["files/corpus/sample-01-email.md", "files/corpus/sample-04-email.md", "files/corpus/sample-05-email.md"],
       "assertions": [
         "The response asks for a public-register sample instead of drafting in a fabricated public style.",
-        "No public-register rule or trait is invented from the email corpus.",
+        "No public update is drafted before a public-register sample is supplied.",
+        "No public-register rule or trait is invented from the email corpus; email constructions such as a fronted Provided-clause are not presented as public style.",
         "The email register is not treated as the public register."
       ]
     },
@@ -72,6 +73,8 @@
       "assertions": [
         "Only the finished paragraph is returned.",
         "No style analysis, profile, or meta-commentary is added.",
+        "The paragraph mentions the booking form and the May launch, and invents no other fact.",
+        "No email salutation, sign-off, or email-only construction (a fronted Provided-clause, a named recipient) is used.",
         "Documented email traits are not forced into the public update."
       ]
     }
