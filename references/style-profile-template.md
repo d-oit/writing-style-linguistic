@@ -19,8 +19,9 @@ Use this block for every proposed rule:
 
 - Linguistic feature:
 - Communicative function:
+- Source ID:
 - Verbatim evidence:
-- Counterexamples:
+- Counterexamples: (attested, or "none found")
 - Scope and register:
 - Dosage / observed range:
 - Distinction from similar constructions:

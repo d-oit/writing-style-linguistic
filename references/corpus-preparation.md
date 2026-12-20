@@ -44,6 +44,6 @@ Use quantitative measures (median, quantiles, frequencies) as guidance only afte
 
 ## Evidence
 
-Use short verbatim quotations with ellipses (…) where needed. Never paraphrase a passage and present it as direct evidence. Every quotation must be verifiable by full-text search in the cleaned corpus.
+Use short verbatim quotations and prefer contiguous spans. Use ellipses (…) only to omit whole sentences between retained spans; never join distant passages with an internal ellipsis. Never paraphrase a passage and present it as direct evidence. Pair every quotation with its source identifier from the corpus index, and check each retained span in order within that same cleaned source. When a search finds no counterexample, record the absence as such rather than an attested counterexample.
 
 A corpus is sufficient for an initial profile when each hard rule has multiple examples, counterexamples have been checked, and the main intended genres have representative samples. No fixed word count replaces this evidence check.

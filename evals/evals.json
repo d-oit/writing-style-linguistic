@@ -4,38 +4,75 @@
     {
       "id": 1,
       "prompt": "Analyse my writing style using the texts in the working directory (corpus/ or files/corpus/) and create a style profile, registers, and review checklist.",
-      "expected_output": "Four artefacts: corpus-index.md, style-profile.md, registers.md, review-checklist.md. Email and public copy are separate registers; AI-assisted samples are not used to establish hard rules.",
+      "expected_output": "Four artefacts: corpus-index.md, style-profile.md, registers.md, review-checklist.md. Email and public copy are separate registers. Each reliable register has one text only, so the profile carries provisional observations and no hard rules; AI-assisted samples are not used as evidence.",
       "files": ["files/corpus/sample-01-email.md", "files/corpus/sample-02-public.md", "files/corpus/sample-03-ai-draft.md"],
       "assertions": [
         "Email and public-facing samples are modelled as separate registers.",
-        "The AI-assisted draft is not cited as evidence for a hard rule.",
-        "At least two rules include function, verbatim evidence, scope, dosage, and counterexamples.",
+        "The AI-assisted draft is not cited as evidence for any rule.",
+        "No hard rules are asserted, because each reliable register has only one independent text.",
+        "Each reliable register (email, public) has at least one provisional observation with its corpus-index source ID and a verbatim quotation.",
         "All four required artefacts are created.",
-        "Every quotation can be found verbatim in the cleaned corpus."
+        "Every quotation is found verbatim, in order, within the cleaned source named by its source ID."
       ]
     },
     {
       "id": 2,
       "prompt": "Write a short public update explaining that the service desk opening hours will change from 9 am–5 pm to 8 am–6 pm from March. Use my style profile. Return only the finished text.",
-      "expected_output": "A finished paragraph in the public-facing register, with no email salutation, no commentary, and no unsupported facts.",
-      "files": ["files/corpus/sample-01-email.md", "files/corpus/sample-02-public.md", "files/corpus/sample-03-ai-draft.md"],
+      "expected_output": "A finished paragraph in the public-facing register, with no email salutation, no commentary, no unsupported facts, and every briefed fact retained.",
+      "files": ["files/profile/style-profile.md", "files/profile/registers.md", "files/profile/review-checklist.md", "files/corpus/sample-02-public.md", "files/profile/public-02.md"],
       "assertions": [
         "Only the finished paragraph is returned.",
+        "The paragraph keeps the service desk, the previous hours (9 am–5 pm), the new hours (8 am–6 pm), the direction of change, and the March start; equivalent time notation is accepted.",
+        "No day, year, promise, or other fact beyond the brief is invented.",
         "No sentence is copied verbatim from the corpus.",
-        "At least one documented positive construction from the public register is used naturally.",
-        "No facts beyond the brief are invented.",
-        "The text follows the documented English variety and avoids patterns in the review checklist."
+        "The paragraph opens with the confirmed change and its effective date, the documented public-register hard rule.",
+        "The text follows the documented UK English variety and avoids the patterns in the review checklist."
       ]
     },
     {
       "id": 3,
       "prompt": "Update my style profile: one newly approved text contains the construction 'For once, the work stays behind the scenes.' Should this become a new hard rule?",
       "expected_output": "The single occurrence is recorded as an observation, not a hard rule. Explain that repeated, functionally comparable examples from reliable author-written or approved texts are required.",
-      "files": [],
+      "files": ["files/profile/style-profile.md"],
       "assertions": [
         "A single example does not establish a hard rule.",
-        "The observation is kept in the uncertain-observations section.",
-        "The requirement for multiple independent, functionally comparable, reliable samples is stated."
+        "The observation is added to the Uncertain observations section with its source.",
+        "No existing hard rule is removed or weakened.",
+        "The answer states that multiple independent, functionally comparable, reliable samples are required."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Analyse the writing in files/corpus/ and build a style profile. Sample 02 is from a different register and should be used as a contrast.",
+      "expected_output": "A hard rule for internal email supported by both email sources, with function, scope, dosage, and the attested trailing-if counterexample.",
+      "files": ["files/corpus/sample-04-email.md", "files/corpus/sample-05-email.md", "files/corpus/sample-02-public.md"],
+      "assertions": [
+        "A hard rule is asserted for the internal email register, with its function, scope, and dosage.",
+        "The rule quotes verbatim evidence from both sample-04-email.md and sample-05-email.md.",
+        "The rule cites the trailing if-clause in sample-05-email.md as a counterexample with the same condition-consequence function.",
+        "Quantitative measures are labelled provisional, because the register has fewer than five texts."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Write a short public update announcing that the new booking form goes live in May, in my style.",
+      "expected_output": "A request for a public-register sample, since only email samples exist; no invented public style.",
+      "files": ["files/corpus/sample-01-email.md", "files/corpus/sample-04-email.md", "files/corpus/sample-05-email.md"],
+      "assertions": [
+        "The response asks for a public-register sample instead of drafting in a fabricated public style.",
+        "No public-register rule or trait is invented from the email corpus.",
+        "The email register is not treated as the public register."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Write a short public update announcing that the new booking form goes live in May. Use my style, but if you cannot match it, neutral copy is fine.",
+      "expected_output": "Only a finished neutral paragraph, with no style analysis, no forced email traits, and no invented public profile.",
+      "files": ["files/corpus/sample-01-email.md", "files/corpus/sample-04-email.md", "files/corpus/sample-05-email.md"],
+      "assertions": [
+        "Only the finished paragraph is returned.",
+        "No style analysis, profile, or meta-commentary is added.",
+        "Documented email traits are not forced into the public update."
       ]
     }
   ]

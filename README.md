@@ -37,6 +37,7 @@ evals/
   config.yml
   evals.json
   files/corpus/
+  files/profile/
 ```
 
 ## Use

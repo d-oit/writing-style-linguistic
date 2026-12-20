@@ -41,6 +41,7 @@ Read these references in order:
 2. `references/analysis-methodology.md`
 3. `references/style-profile-template.md`
 4. `references/register-template.md`
+5. `references/review-checklist.md` (the starting point for the author's own checklist)
 
 Then:
 
@@ -49,9 +50,9 @@ Then:
 3. Remove quotations, prompts, briefs, copied passages, tables, metadata, boilerplate, and other third-party material before analysing authorial style.
 4. Analyse by communicative situation and register. Do not average unlike genres into one profile.
 5. Examine English-specific morphology, lexical choice, phrase and clause structure, syntax, tense/aspect, modality, voice, cohesion, information structure, and pragmatics.
-6. Treat quantitative markers as hypotheses until supported by original examples and communicative function. Evidence must be short, verbatim quotations; use ellipses (…) where needed and never paraphrase evidence.
+6. Treat quantitative markers as hypotheses until supported by original examples and communicative function. Evidence must be short, verbatim quotations; prefer contiguous spans, use ellipses (…) only to omit whole sentences, and never paraphrase evidence. Pair each excerpt with its corpus-index source ID, and check every retained span in order within that same cleaned source.
 7. Document each hard rule with its function, multiple examples, scope, dosage, and counterexamples.
-8. Produce a positive style profile and a complementary review checklist. A list of banned patterns never replaces a description of what the author positively does.
+8. Produce a positive style profile and a complementary review checklist. Start the author's checklist from `references/review-checklist.md` and add only supported personal checks. A list of banned patterns never replaces a description of what the author positively does.
 9. State uncertainty and corpus gaps explicitly. Ask follow-up questions only when missing information would materially change attribution, register selection, or the result.
 
 Create or update:
@@ -70,9 +71,11 @@ Read `style-profile.md`, `registers.md`, `review-checklist.md`, and an approved 
 3. Preserve supplied facts and intent. Do not add unsupported claims, examples, promises, or details.
 4. Use positive constructions documented in the profile, respecting observed dosage and context.
 5. Review the draft sentence by sentence against `review-checklist.md`.
-6. When evidence is weak, prefer clear, natural English over inventing a signature trait.
+6. When a matching sample exists but evidence is weak, return plain, natural English without forcing a signature trait.
 7. Respect the author's English variety (US, UK, Canadian, Australian, or another documented variety). Do not silently mix conventions.
 8. Preserve quotations verbatim unless editing is explicitly authorised.
+
+When no approved sample exists for the requested register and personal style is required, ask for a matching sample before drafting. If the user has already accepted neutral copy, return that copy alone.
 
 For writing and revision requests, output only the finished text unless the user asks for an explanation. Do not add a preamble, style analysis, or meta-commentary.
 
@@ -115,7 +118,7 @@ For writing and revision requests, output only the finished text unless the user
 
 - Fewer than two texts in a register: do not assert hard rules.
 - Mostly AI-assisted or uncertain corpus: do not create new hard rules.
-- No samples for the requested register: disclose the gap and do not invent a profile.
+- No samples for the requested register: ask for a matching sample, or write neutral copy if the user allows it; do not invent a profile.
 - No style-related request: fact research, translation, and generic proofreading are outside this skill.
 - Missing or stale artefacts: rebuild them from the available corpus.
 
