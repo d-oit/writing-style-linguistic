@@ -67,7 +67,7 @@ Create or update:
 Read `style-profile.md`, `registers.md`, `review-checklist.md`, and an approved corpus sample from the relevant register.
 
 1. Determine genre, audience, purpose, publication context, and desired reading level.
-2. Select the matching register. Keep personal style separate from subject-matter complexity and editorial requirements.
+2. Select the matching register. Keep personal style separate from subject-matter complexity and editorial requirements. Match the register's typical length and paragraphing: a short update is one short paragraph, not a bare sentence, and no padding is added to reach a length.
 3. Preserve supplied facts and intent. Do not add unsupported claims, examples, promises, or details.
 4. Use positive constructions documented in the profile, respecting observed dosage and context.
 5. Review the draft sentence by sentence against `review-checklist.md`.
@@ -75,7 +75,7 @@ Read `style-profile.md`, `registers.md`, `review-checklist.md`, and an approved 
 7. Respect the author's English variety (US, UK, Canadian, Australian, or another documented variety). Do not silently mix conventions.
 8. Preserve quotations verbatim unless editing is explicitly authorised.
 
-When no approved sample exists for the requested register and personal style is required, ask for a matching sample before drafting. If the user has already accepted neutral copy, return that copy alone.
+When no approved sample exists for the requested register and personal style is required, ask for a matching sample before drafting. If the user has already accepted neutral copy, return that copy alone, written as a short, complete paragraph for the genre.
 
 For writing and revision requests, output only the finished text unless the user asks for an explanation. Do not add a preamble, style analysis, or meta-commentary.
 
