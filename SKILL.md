@@ -54,7 +54,7 @@ Then:
 7. Document each hard rule with its function, multiple examples, scope, dosage, and counterexamples. A counterexample is an attested example of the same function in a different form (for example, the same condition-consequence relation put in the opposite order), or an attested case of the opposite behaviour. "None found" is not a counterexample.
 8. Produce a positive style profile and a complementary review checklist. Start the author's checklist from `references/review-checklist.md` and add only supported personal checks. A list of banned patterns never replaces a description of what the author positively does.
 9. State uncertainty and corpus gaps explicitly. Ask follow-up questions only when missing information would materially change attribution, register selection, or the result.
-10. Before saving the profile, verify every quoted string mechanically, not only the lines labelled as evidence: search the named cleaned source for each quoted word or phrase with an exact, case-sensitive fixed-string search and confirm it matches a contiguous span. This includes spelling examples, short word lists, and labels. Do not quote a form that is not in the source (for example, a spelling variant such as "recognised" that does not occur, or joining lines with punctuation such as "Thanks, Sam" when the source has "Thanks," and "Sam" on separate lines). If a quote fails, correct it to the exact source text or remove it.
+10. Before saving any artefact, verify every quoted string mechanically, not only the lines labelled as evidence: search the named cleaned source for each quoted word or phrase with an exact, case-sensitive fixed-string search and confirm it matches a contiguous span. This includes spelling examples, short word lists, labels, and descriptions of greetings or sign-offs. Never join text from separate lines with punctuation or use a phrase that is not in the source (for example, a spelling variant such as "recognised" that does not occur, or "Thanks, Sam" when the source has "Thanks," and "Sam" on separate lines). Quote each source line separately with its own source ID, or use a line break exactly as in the source. If a quote fails, correct it to the exact source text or remove it.
 
 Create or update:
 
@@ -65,7 +65,7 @@ Create or update:
 
 ### Writing mode
 
-Read `style-profile.md`, `registers.md`, `review-checklist.md`, and an approved corpus sample from the relevant register.
+Read `style-profile.md`, `registers.md`, `review-checklist.md`, and an approved corpus sample from the relevant register. If these are missing and the request is only to write or revise text, do not create them: write the requested text directly, since analysis artefacts are only produced for analysis requests.
 
 1. Determine genre, audience, purpose, publication context, and desired reading level.
 2. Select the matching register. Keep personal style separate from subject-matter complexity and editorial requirements. Match the register's typical length and paragraphing: a short update is one short paragraph, not a bare sentence, and no padding is added to reach a length.
@@ -78,7 +78,7 @@ Read `style-profile.md`, `registers.md`, `review-checklist.md`, and an approved 
 
 When no approved sample exists for the requested register and personal style is required, ask for a matching sample before drafting, and do not draft in the meantime. If the user has already accepted neutral copy, return that copy alone, written as a short, complete paragraph for the genre.
 
-For writing and revision requests, output only the finished text unless the user asks for an explanation. Do not add a preamble, style analysis, or meta-commentary.
+For writing and revision requests, output only the finished text unless the user asks for an explanation. Do not add a preamble, style analysis, or meta-commentary. Do not create `corpus-index.md`, `style-profile.md`, `registers.md`, or `review-checklist.md` just because a corpus is present in the working directory.
 
 ### Profile update mode
 

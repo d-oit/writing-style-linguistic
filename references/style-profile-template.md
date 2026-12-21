@@ -20,7 +20,7 @@ Use this block for every proposed rule:
 - Linguistic feature:
 - Communicative function:
 - Source ID:
-- Verbatim evidence: (exact contiguous span from the source, with its source ID)
+- Verbatim evidence: (exact contiguous span from the source, with its source ID; never join separate lines)
 - Counterexamples: (an attested same-function example in another form, or "none found"; never invented)
 - Scope and register:
 - Dosage / observed range:
