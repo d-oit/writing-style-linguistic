@@ -54,7 +54,7 @@ Then:
 7. Document each hard rule with its function, multiple examples, scope, dosage, and counterexamples. A counterexample is an attested example of the same function in a different form (for example, the same condition-consequence relation put in the opposite order), or an attested case of the opposite behaviour. "None found" is not a counterexample.
 8. Produce a positive style profile and a complementary review checklist. Start the author's checklist from `references/review-checklist.md` and add only supported personal checks. A list of banned patterns never replaces a description of what the author positively does.
 9. State uncertainty and corpus gaps explicitly. Ask follow-up questions only when missing information would materially change attribution, register selection, or the result.
-10. Before saving the profile, verify every quotation mechanically: search the named cleaned source for each quoted string with an exact, case-sensitive fixed-string search and confirm it matches a contiguous span. Do not quote a form that is not in the source (for example, a spelling variant, or joining lines with punctuation such as "Thanks, Sam" when the source has "Thanks," and "Sam" on separate lines). If a quote fails, correct it to the exact source text or remove it.
+10. Before saving the profile, verify every quoted string mechanically, not only the lines labelled as evidence: search the named cleaned source for each quoted word or phrase with an exact, case-sensitive fixed-string search and confirm it matches a contiguous span. This includes spelling examples, short word lists, and labels. Do not quote a form that is not in the source (for example, a spelling variant such as "recognised" that does not occur, or joining lines with punctuation such as "Thanks, Sam" when the source has "Thanks," and "Sam" on separate lines). If a quote fails, correct it to the exact source text or remove it.
 
 Create or update:
 
@@ -76,7 +76,7 @@ Read `style-profile.md`, `registers.md`, `review-checklist.md`, and an approved 
 7. Respect the author's English variety (US, UK, Canadian, Australian, or another documented variety). Do not silently mix conventions.
 8. Preserve quotations verbatim unless editing is explicitly authorised.
 
-When no approved sample exists for the requested register and personal style is required, ask for a matching sample before drafting. If the user has already accepted neutral copy, return that copy alone, written as a short, complete paragraph for the genre.
+When no approved sample exists for the requested register and personal style is required, ask for a matching sample before drafting, and do not draft in the meantime. If the user has already accepted neutral copy, return that copy alone, written as a short, complete paragraph for the genre.
 
 For writing and revision requests, output only the finished text unless the user asks for an explanation. Do not add a preamble, style analysis, or meta-commentary.
 
