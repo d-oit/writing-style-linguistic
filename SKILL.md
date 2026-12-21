@@ -51,14 +51,15 @@ Then:
 4. Analyse by communicative situation and register. Do not average unlike genres into one profile.
 5. Examine English-specific morphology, lexical choice, phrase and clause structure, syntax, tense/aspect, modality, voice, cohesion, information structure, and pragmatics.
 6. Treat quantitative markers as hypotheses until supported by original examples and communicative function. Evidence must be short, verbatim quotations; prefer contiguous spans, use ellipses (…) only to omit whole sentences, and never paraphrase evidence. Pair each excerpt with its corpus-index source ID, and check every retained span in order within that same cleaned source.
-7. Document each hard rule with its function, multiple examples, scope, dosage, and counterexamples.
+7. Document each hard rule with its function, multiple examples, scope, dosage, and counterexamples. A counterexample is an attested example of the same function in a different form (for example, the same condition-consequence relation put in the opposite order), or an attested case of the opposite behaviour. "None found" is not a counterexample.
 8. Produce a positive style profile and a complementary review checklist. Start the author's checklist from `references/review-checklist.md` and add only supported personal checks. A list of banned patterns never replaces a description of what the author positively does.
 9. State uncertainty and corpus gaps explicitly. Ask follow-up questions only when missing information would materially change attribution, register selection, or the result.
+10. Before saving the profile, verify every quotation mechanically: search the named cleaned source for each quoted string with an exact, case-sensitive fixed-string search and confirm it matches a contiguous span. Do not quote a form that is not in the source (for example, a spelling variant, or joining lines with punctuation such as "Thanks, Sam" when the source has "Thanks," and "Sam" on separate lines). If a quote fails, correct it to the exact source text or remove it.
 
 Create or update:
 
 - `corpus-index.md`: source inventory, provenance, metadata, and inclusion decisions.
-- `style-profile.md`: cross-register and register-specific, evidence-backed rules.
+- `style-profile.md`: cross-register and register-specific, evidence-backed rules. For every quotation keep its source ID and check it with a fixed-string search of that source before saving.
 - `registers.md`: communication situations and their constraints.
 - `review-checklist.md`: recurring non-author patterns, author corrections, and checks for new drafts.
 

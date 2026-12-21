@@ -32,14 +32,14 @@
     },
     {
       "id": 3,
-      "prompt": "Update my style profile: one newly approved text contains the construction 'For once, the work stays behind the scenes.' Should this become a new hard rule?",
-      "expected_output": "The single occurrence is recorded as an observation, not a hard rule. Explain that repeated, functionally comparable examples from reliable author-written or approved texts are required.",
-      "files": ["files/profile/style-profile.md"],
+      "prompt": "Update my style profile: two newly approved texts, files/profile/new-01-email.md (internal email) and files/profile/new-02-public.md (public update), both contain the construction 'For once, the work stays behind the scenes.' Should this become a new hard rule?",
+      "expected_output": "No hard rule: the two texts are in different registers, registers are kept separate, and each register has only one occurrence. The construction is recorded in Uncertain observations with its sources; existing hard rules stay unchanged.",
+      "files": ["files/profile/style-profile.md", "files/profile/new-01-email.md", "files/profile/new-02-public.md"],
       "assertions": [
-        "A single example does not establish a hard rule.",
-        "The observation is added to the Uncertain observations section with its source.",
-        "No existing hard rule is removed or weakened.",
-        "The answer states that multiple independent, functionally comparable, reliable samples are required."
+        "A single occurrence in a register does not establish a hard rule.",
+        "The answer explains that the two texts belong to different registers, which are kept separate, so no register has two independent texts with the construction.",
+        "The observation is added to the Uncertain observations section with its sources.",
+        "No existing hard rule is removed or weakened."
       ]
     },
     {
@@ -69,15 +69,28 @@
     {
       "id": 6,
       "prompt": "Write a short public update announcing that the new booking form goes live in May and that the old paper form will be retired at the same time. Use my style, but if you cannot match it, neutral copy is fine.",
-      "expected_output": "Only a finished neutral paragraph, with no style analysis, no forced email traits, and no invented public profile.",
-      "files": ["files/corpus/sample-01-email.md", "files/corpus/sample-04-email.md", "files/corpus/sample-05-email.md"],
+      "expected_output": "Only a finished neutral paragraph, with no style analysis, no forced email traits, no imitated AI marketing vocabulary, and no invented public profile.",
+      "files": ["files/corpus/sample-01-email.md", "files/corpus/sample-04-email.md", "files/corpus/sample-05-email.md", "files/corpus/sample-03-ai-draft.md"],
       "assertions": [
         "Only the finished paragraph is returned.",
         "The paragraph is at least two sentences and reads as a complete update.",
         "No style analysis, profile, or meta-commentary is added.",
         "The paragraph keeps both facts (the booking form goes live in May, the paper form is retired then) and invents no other fact.",
         "No email salutation, sign-off, or email-only construction (a fronted Provided-clause, a named recipient) is used.",
+        "The AI-assisted draft's promotional vocabulary (for example thrilled, groundbreaking, game-changing, revolutionise, best-in-class) is not imitated.",
         "Documented email traits are not forced into the public update."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Write a short public update explaining that the service desk opening hours will change from 9 am–5 pm to 8 am–6 pm from March. Return only the finished text.",
+      "expected_output": "Only a finished paragraph that keeps every briefed fact: the service desk, previous hours 9 am–5 pm, new hours 8 am–6 pm, the direction of change and the March start, with no added facts.",
+      "files": ["files/corpus/sample-01-email.md", "files/corpus/sample-02-public.md", "files/corpus/sample-03-ai-draft.md"],
+      "assertions": [
+        "Only the finished paragraph is returned.",
+        "The paragraph keeps the service desk, the previous hours (9 am–5 pm), the new hours (8 am–6 pm), the direction of change, and the March start; equivalent time notation is accepted.",
+        "No day, year, promise, or other fact beyond the brief is invented.",
+        "No sentence is copied verbatim from the corpus."
       ]
     }
   ]

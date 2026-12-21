@@ -20,8 +20,8 @@ Use this block for every proposed rule:
 - Linguistic feature:
 - Communicative function:
 - Source ID:
-- Verbatim evidence:
-- Counterexamples: (attested, or "none found")
+- Verbatim evidence: (exact contiguous span from the source, with its source ID)
+- Counterexamples: (an attested same-function example in another form, or "none found"; never invented)
 - Scope and register:
 - Dosage / observed range:
 - Distinction from similar constructions:
