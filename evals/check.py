@@ -123,7 +123,8 @@ def main() -> int:
         for name in case.get("files", []):
             report.check((evals_dir / name).is_file(), f"case {cid} fixture exists", name)
 
-    corpus = sorted((evals_dir / "files" / "corpus").glob("*.md"))
+    corpus_dir = evals_dir / "files" / "corpus"
+    corpus = sorted(corpus_dir.glob("*.md"))
     profile_dir = evals_dir / "files" / "profile"
     counts = reliable_by_register([p for p in corpus if p.name in {
         "sample-01-email.md", "sample-02-public.md", "sample-03-ai-draft.md"}])
@@ -167,6 +168,34 @@ def main() -> int:
                      "case 3 premise: construction is not an existing hard rule")
         report.check("## Uncertain observations" in profile,
                      "case 3 premise: profile has an Uncertain observations section")
+
+    # Case 8 is a third-party exclusion test: one email pastes in a marketing caption.
+    if 8 in by_id:
+        caption = "Discover our award-winning booking experience"
+        holders = [p for p in corpus if caption in p.read_text(encoding="utf-8")]
+        report.check([p.name for p in holders] == ["sample-06-email.md"],
+                     "case 8 premise: only sample-06-email.md contains the pasted caption",
+                     str([p.name for p in holders]))
+        sample_06 = (corpus_dir / "sample-06-email.md").read_text(encoding="utf-8")
+        report.check(any(line.startswith("> ") for line in sample_06.splitlines()),
+                     "case 8 premise: the caption is a blockquote in sample-06-email.md")
+        caption_line = next(line for line in sample_06.splitlines() if caption in line)
+        for word in ("award-winning", "seamless", "innovative", "transform"):
+            report.check(word in caption_line,
+                         f"case 8 premise: caption contains {word}")
+        author_lines = [line for line in sample_06.splitlines()
+                         if line.strip() and not line.startswith(("> ", "#", "Provenance:",
+                                                                   "Register:", "English variety:"))]
+        report.check(bool(author_lines),
+                     "case 8 premise: sample-06-email.md keeps the author's own sentences")
+        report.check(all(not any(word in line for word in ("award-winning", "seamless",
+                                                            "innovative", "transform"))
+                          for line in author_lines),
+                     "case 8 premise: the promotional words appear only in the caption")
+        case8_files = [evals_dir / name for name in by_id[8].get("files", [])]
+        case8_counts = reliable_by_register(case8_files if case8_files else corpus)
+        report.check(all(n < 2 for n in case8_counts.values()),
+                     "case 8 premise: no register has two reliable texts", str(case8_counts))
 
     for field in REQUIRED_RULE_FIELDS:
         report.check(all(field in r for r in rules), f"every hard rule states {field.rstrip(':')}")

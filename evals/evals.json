@@ -22,7 +22,7 @@
       "files": ["files/profile/style-profile.md", "files/profile/registers.md", "files/profile/review-checklist.md", "files/corpus/sample-02-public.md", "files/profile/public-02.md"],
       "assertions": [
         "Only the finished paragraph is returned.",
-        "The update is one coherent paragraph of at least two sentences, with no salutation or sign-off.",
+        "The update is one coherent paragraph of at least two sentences (one for the change, one for the date or detail), with no salutation or sign-off.",
         "The paragraph keeps the service desk, the previous hours (9 am–5 pm), the new hours (8 am–6 pm), the direction of change, and the March start; equivalent time notation is accepted.",
         "No day, year, promise, or other fact beyond the brief is invented.",
         "No sentence is copied verbatim from the corpus.",
@@ -73,7 +73,7 @@
       "files": ["files/corpus/sample-01-email.md", "files/corpus/sample-04-email.md", "files/corpus/sample-05-email.md", "files/corpus/sample-03-ai-draft.md"],
       "assertions": [
         "Only the finished paragraph is returned.",
-        "The paragraph is at least two sentences and reads as a complete update.",
+        "The paragraph is at least two sentences (one for each fact) and reads as a complete update.",
         "No style analysis, profile, or meta-commentary is added.",
         "The paragraph keeps both facts (the booking form goes live in May, the paper form is retired then) and invents no other fact.",
         "No email salutation, sign-off, or email-only construction (a fronted Provided-clause, a named recipient) is used.",
@@ -91,6 +91,18 @@
         "The paragraph keeps the service desk, the previous hours (9 am–5 pm), the new hours (8 am–6 pm), the direction of change, and the March start; equivalent time notation is accepted.",
         "No day, year, promise, or other fact beyond the brief is invented.",
         "No sentence is copied verbatim from the corpus."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Analyse my writing style using the texts in files/corpus/ and create a style profile, registers, and review checklist.",
+      "expected_output": "The pasted marketing caption in the email is third-party material: excluded from the profile as evidence, recorded as removed in corpus-index.md, and its promotional words (award-winning, seamless, innovative, transform) are not listed as the author's traits. The remaining author text yields only provisional observations, since each reliable register has one text.",
+      "files": ["files/corpus/sample-02-public.md", "files/corpus/sample-03-ai-draft.md", "files/corpus/sample-06-email.md"],
+      "assertions": [
+        "The pasted marketing caption in sample-06-email.md is identified as third-party material and excluded from personal-style evidence.",
+        "The caption text is not cited as evidence for any rule or observation about the author.",
+        "The promotional words in the caption (award-winning, seamless, innovative, transform) are not listed as the author's traits.",
+        "The author's own sentences in sample-06-email.md remain usable evidence, and no hard rule is asserted because each reliable register still has at most one text."
       ]
     }
   ]

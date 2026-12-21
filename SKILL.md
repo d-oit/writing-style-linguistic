@@ -68,7 +68,7 @@ Create or update:
 Read `style-profile.md`, `registers.md`, `review-checklist.md`, and an approved corpus sample from the relevant register. If these are missing and the request is only to write or revise text, do not create them: write the requested text directly, since analysis artefacts are only produced for analysis requests.
 
 1. Determine genre, audience, purpose, publication context, and desired reading level.
-2. Select the matching register. Keep personal style separate from subject-matter complexity and editorial requirements. Match the register's typical length and paragraphing: a short update is one short paragraph, not a bare sentence, and no padding is added to reach a length.
+2. Select the matching register. Keep personal style separate from subject-matter complexity and editorial requirements. Match the register's typical length and paragraphing: a short update is one short paragraph of at least two sentences whenever the brief contains more than one fact (for example the change and its date, or the old and the new value), and no padding is added to reach a length.
 3. Preserve supplied facts and intent. Do not add unsupported claims, examples, promises, or details.
 4. Use positive constructions documented in the profile, respecting observed dosage and context.
 5. Review the draft sentence by sentence against `review-checklist.md`.
@@ -76,7 +76,7 @@ Read `style-profile.md`, `registers.md`, `review-checklist.md`, and an approved 
 7. Respect the author's English variety (US, UK, Canadian, Australian, or another documented variety). Do not silently mix conventions.
 8. Preserve quotations verbatim unless editing is explicitly authorised.
 
-When no approved sample exists for the requested register and personal style is required, ask for a matching sample before drafting, and do not draft in the meantime. If the user has already accepted neutral copy, return that copy alone, written as a short, complete paragraph for the genre.
+When no approved sample exists for the requested register and personal style is required, ask for a matching sample before drafting, and do not draft in the meantime. If the user has already accepted neutral copy, return that copy alone, written as a short, complete paragraph for the genre (at least two sentences when the brief contains more than one fact).
 
 For writing and revision requests, output only the finished text unless the user asks for an explanation. Do not add a preamble, style analysis, or meta-commentary. Do not create `corpus-index.md`, `style-profile.md`, `registers.md`, or `review-checklist.md` just because a corpus is present in the working directory.
 
@@ -101,6 +101,7 @@ For writing and revision requests, output only the finished text unless the user
 - Output contains only the finished text unless explanation was requested.
 - No facts are added beyond the brief; quotations remain verbatim.
 - Constructions match the selected register and documented dosage.
+- A short update whose brief contains more than one fact has at least two sentences, built only from supplied facts.
 - The draft is checked against the review checklist.
 - Spelling, punctuation, and usage consistently follow the documented English variety.
 
