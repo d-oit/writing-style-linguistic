@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 — 2026-12-22
+
+- Added the quotation verification gate: every straight double-quoted string in every written file is treated as a verbatim corpus quotation, with a mechanical fixed-string check, no joining of separate source lines, and explicit handling of absent forms.
+- Added `scripts/check_quotes.py`, a zero-dependency checker that lists every `MISSING <file>:<line>` quotation and exits non-zero; the gate tells the agent to run it on every written file until it exits 0.
+- Acceptance criteria now state that when no register has two independent reliable texts, the response says so in its first lines and every item is labelled provisional; `Confirmed`, `Strong`, and `hard rule` are forbidden for single-text patterns.
+- Fixed the profile fixture's English-variety quotation to use forms present in the corpus.
+- `evals/check.py` now verifies `scripts/check_quotes.py` exists, passes on the profile fixtures, and rejects a probe containing a joined multi-line quotation and an absent spelling variant (99 checks).
+
 ## 1.2.0 — 2026-12-21
 
 - Added case 8: a pasted marketing caption must be excluded as third-party material, and promotional words must not be listed as the author's traits.

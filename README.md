@@ -2,7 +2,7 @@
 
 An evidence-based linguistic writing-style skill for AI agents. Build a register-aware profile from an author's own English corpus, then draft or revise text using documented patterns rather than generic tone imitation.
 
-**Version 1.2.0** · License: CC-BY-4.0.
+**Version 1.3.0** · License: CC-BY-4.0.
 
 ## What it does
 
@@ -33,6 +33,8 @@ references/
   register-template.md
   review-checklist.md
 agents/openai.yaml
+scripts/
+  check_quotes.py
 evals/
   config.yml
   evals.json
@@ -61,6 +63,12 @@ Use the repeatable cases in `evals/evals.json` and the validators documented for
 
 ```bash
 python3 evals/check.py
+```
+
+`scripts/check_quotes.py` is the quotation gate the skill tells agents to run; it prints `MISSING <file>:<line>` for every double-quoted string that is not a contiguous, case-sensitive span of the supplied sources and exits non-zero:
+
+```bash
+python3 scripts/check_quotes.py --sources corpus --sources files/corpus style-profile.md registers.md corpus-index.md review-checklist.md
 ```
 
 ## License

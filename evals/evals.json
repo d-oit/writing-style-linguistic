@@ -12,7 +12,7 @@
         "No hard rules are asserted, because each reliable register has only one independent text.",
         "Each reliable register (email, public) has at least one provisional observation with its corpus-index source ID and a verbatim quotation.",
         "All four required artefacts are created.",
-        "Every quotation is found verbatim, in order, within the cleaned source named by its source ID."
+        "Every straight double-quoted string in every written file is found verbatim (exact case, contiguous span) within the cleaned source named by its source ID, and scripts/check_quotes.py exits 0 on the outputs."
       ]
     },
     {

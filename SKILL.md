@@ -3,7 +3,7 @@ name: writing-style-linguistic
 description: "Build an evidence-based, register-aware profile of a person's English writing from their own corpus, then write or revise text in that documented style. Use when asked to analyse my writing style, build a style profile, write in my style, or update my style profile."
 license: CC-BY-4.0
 metadata:
-  version: 1.2.0
+  version: 1.3.0
   author: d-oit <d-oit@users.noreply.github.com>
   tags: [writing, style-analysis, linguistics, editing, text-generation]
 ---
@@ -54,7 +54,7 @@ Then:
 7. Document each hard rule with its function, multiple examples, scope, dosage, and counterexamples. A counterexample is an attested example of the same function in a different form (for example, the same condition-consequence relation put in the opposite order), or an attested case of the opposite behaviour. "None found" is not a counterexample. For a rule about a fronted conditional (for example a "Provided …" clause), check the same register for a trailing "if …" clause and cite it as the counterexample with the same condition-consequence function if one exists.
 8. Produce a positive style profile and a complementary review checklist. Start the author's checklist from `references/review-checklist.md` and add only supported personal checks. A list of banned patterns never replaces a description of what the author positively does.
 9. State uncertainty and corpus gaps explicitly. Ask follow-up questions only when missing information would materially change attribution, register selection, or the result.
-10. Before saving any artefact, verify every quoted string mechanically, not only the lines labelled as evidence: search the named cleaned source for each quoted word or phrase with an exact, case-sensitive fixed-string search and confirm it matches a contiguous span. This includes spelling examples, short word lists, labels, and descriptions of greetings or sign-offs. Every form in a quoted word list must appear exactly as written in the source, with the same capitalisation and spelling; if a form does not occur (because of case or spelling), do not put it in quotation marks: either drop it or write it without quotes as absent. Never join text from separate lines with punctuation: quote each source line separately with its own source ID, or use a line break exactly as in the source. Never cite a file name that is not present in the working directory: use the actual file names, not a title from inside the file. If a quote fails, correct it to the exact source text or remove it.
+10. Before saving any artefact and again after the last edit, run the quotation verification gate below on every written file: `corpus-index.md`, `style-profile.md`, `registers.md`, `review-checklist.md`, and the response.
 
 Create or update:
 
@@ -62,6 +62,17 @@ Create or update:
 - `style-profile.md`: cross-register and register-specific, evidence-backed rules. For every quotation keep its source ID and check it with a fixed-string search of that source before saving. Name sources by their actual file names from the working directory.
 - `registers.md`: communication situations and their constraints.
 - `review-checklist.md`: recurring non-author patterns, author corrections, and checks for new drafts.
+
+### Quotation verification gate
+
+Treat every straight double-quoted string (`"..."`) in every written file as a verbatim corpus quotation; put code, labels, file names, and citations of these instructions in backticks instead. Use curly quotes (`“...”`) only for emphasis that is clearly not a quotation.
+
+1. Extract every straight double-quoted string from every written file, not only the lines labelled as evidence: spelling examples, short word lists, labels, register descriptions, and mentions of greetings or sign-offs.
+2. For each quote, run an exact, case-sensitive fixed-string search against the cleaned source named by its source ID, and note the matching source ID and line number. Case matters: `"We will"` does not match `"we will"`.
+3. Quote only what occurs exactly as written. Never join text from separate lines with punctuation: if a source has `Thanks,` on one line and `Sam` on the next, quote `"Thanks,"` and `"Sam"` separately, never `"Thanks, Sam"`. Never quote an absent spelling variant. A form that does not occur is not quoted: drop it, or write it without quotation marks and say it is absent. The same applies to descriptive fields and word lists, not only evidence fields: every quoted word must appear exactly in a source, so a list item that does not occur must be dropped or marked absent unquoted.
+4. Never cite a file name that is not present in the working directory; use the actual file names, not titles from inside the files.
+5. If `scripts/check_quotes.py` exists in this skill's directory, run it on every written Markdown file with every cleaned source directory or file as `--sources`, for example: `python3 scripts/check_quotes.py --sources corpus --sources files/corpus --sources files/profile/public-02.md style-profile.md registers.md corpus-index.md review-checklist.md response.md`. When the samples sit in the working directory root, name them explicitly: `--sources sample-01-email.md --sources sample-02-public.md`. The script ignores backticked code and fenced blocks, never uses the files being checked as sources, compares each straight double-quoted string against every supplied source with a case-sensitive substring match, and prints `MISSING <file>:<line>`. Fix every `MISSING` line, re-run until it exits 0, and do not edit any quoted string afterwards without re-running it. Without Python, run `grep -Fn -- "<quote>" <source>` for each quote.
+6. Re-open every written file after the last edit and re-check. A quote that has not been searched is not verified.
 
 ### Writing mode
 
@@ -93,9 +104,10 @@ For writing and revision requests, output only the finished text unless the user
 **Analysis**
 - All four artefacts exist: corpus index, style profile, registers, and review checklist.
 - Each hard rule states its linguistic feature, function, at least two verbatim examples, scope, dosage, and a counterexample.
-- Every quotation is verifiable in the cleaned source corpus.
+- Every quotation is verifiable in the cleaned source corpus and passes the quotation verification gate: exact case, contiguous span, no joined lines.
 - Registers remain separate; unlike genres are not collapsed into one average.
 - Uncertain provenance, English-variety uncertainty, and missing coverage are explicit.
+- When no register has two independent reliable texts, the response says so explicitly in its first lines, and every item in every artefact is labelled `provisional observation`. Never label a single-text pattern `Confirmed`, `Strong`, or `hard rule`.
 
 **Writing**
 - Output contains only the finished text unless explanation was requested.

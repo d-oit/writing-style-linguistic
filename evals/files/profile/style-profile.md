@@ -45,4 +45,4 @@
 - Spelling: UK English
 - Punctuation: spaced en dash for ranges (9 am–5 pm)
 - Quotation marks: double
-- Date, time, and number formatting: "9 am", "March"
+- Date, time, and number formatting: "Friday", "Monday", "Tuesday"

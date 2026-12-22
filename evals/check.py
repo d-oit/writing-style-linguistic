@@ -15,7 +15,9 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 QUOTE = re.compile(r'"([^"]+)"\s*\(([^()\s]+\.md)\)')
@@ -229,6 +231,29 @@ def main() -> int:
             report.check(quote in target.read_text(encoding="utf-8"),
                          f"{path.name}: quotation is a contiguous span of {source}",
                          quote if len(quote) <= 60 else quote[:57] + "...")
+
+    # The skill ships a quotation gate script that agents are told to run.
+    script = root / "scripts" / "check_quotes.py"
+    report.check(script.is_file(), "scripts/check_quotes.py exists")
+    if script.is_file():
+        sources = ["--sources", str(corpus_dir), "--sources", str(profile_dir / "public-02.md")]
+        files = [str(p) for p in sorted(profile_dir.glob("*.md")) if p.name != "public-02.md"]
+        result = subprocess.run([sys.executable, str(script), *sources, *files],
+                                 capture_output=True, text=True)
+        report.check(result.returncode == 0,
+                     "scripts/check_quotes.py passes on the profile fixtures",
+                     (result.stdout or result.stderr).strip()[-300:])
+        # The script must catch a joined multi-line quotation and an absent spelling variant.
+        with tempfile.TemporaryDirectory() as tmp:
+            probe = Path(tmp) / "probe.md"
+            probe.write_text('The sign-off "Thanks, Sam" and spelling "recognised".\n', encoding="utf-8")
+            probe_result = subprocess.run([sys.executable, str(script), *sources, str(probe)],
+                                           capture_output=True, text=True)
+            report.check(probe_result.returncode == 1
+                          and '"Thanks, Sam"' in probe_result.stdout
+                          and '"recognised"' in probe_result.stdout,
+                          "scripts/check_quotes.py rejects joined and absent quotes",
+                          probe_result.stdout.strip()[-300:])
 
     return report.finish()
 
