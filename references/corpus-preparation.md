@@ -40,7 +40,7 @@ Never silently edit original corpus sources. Record typos and accidental errors,
 
 Check whether each register has multiple independent samples, varied topics and tasks, full paragraphs for cohesion analysis, and identifiable English variety. Watch for one register dominating the corpus.
 
-Use quantitative measures (median, quantiles, frequencies) as guidance only after roughly five independent texts per register. Below that, label measures provisional. With fewer than two independent texts per register, make no hard rules.
+Use quantitative measures (median, quantiles, frequencies) as guidance only after roughly five independent texts per register. Below that, label measures provisional. With fewer than two independent texts per register, make no hard rules. Two texts in different registers count as one text in each register, not two texts for one register: registers are never combined to reach the threshold.
 
 ## Evidence
 

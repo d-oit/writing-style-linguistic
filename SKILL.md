@@ -60,7 +60,7 @@ Create or update:
 
 - `corpus-index.md`: source inventory, provenance, metadata, and inclusion decisions.
 - `style-profile.md`: cross-register and register-specific, evidence-backed rules. A `###` block under `## Cross-register constructions` is only for a hard rule; every provisional observation goes as a bullet under `## Uncertain observations` with its source ID and a verbatim quotation. For every quotation keep its source ID and check it with a fixed-string search of that source before saving. Name sources by their actual file names from the working directory.
-- `registers.md`: communication situations and their constraints.
+- `registers.md`: communication situations and their constraints. Describe one register at a time; do not assert that a trait holds in both registers when each has only one text. When a register has one reliable text, state that and label its single example `provisional observation`.
 - `review-checklist.md`: recurring non-author patterns, author corrections, and checks for new drafts.
 
 ### Quotation verification gate
@@ -71,7 +71,7 @@ Treat every straight double-quoted string (`"..."`) in every written file as a v
 2. For each quote, run an exact, case-sensitive fixed-string search against the cleaned source named by its source ID, and note the matching source ID and line number. Case matters: `"We will"` does not match `"we will"`.
 3. Quote only what occurs exactly as written. Never join text from separate lines with punctuation: if a source has `Thanks,` on one line and `Sam` on the next, quote `"Thanks,"` and `"Sam"` separately, never `"Thanks, Sam"`. Never quote an absent spelling variant. A form that does not occur is not quoted: drop it, or write it without quotation marks and say it is absent. The same applies to descriptive fields and word lists, not only evidence fields: every quoted word must appear exactly in a source, so a list item that does not occur must be dropped or marked absent unquoted.
 4. Never cite a file name that is not present in the working directory; use the actual file names, not titles from inside the files.
-5. If `scripts/check_quotes.py` exists in this skill's directory, run it on every written Markdown file with every cleaned source directory or file as `--sources`, for example: `python3 scripts/check_quotes.py --sources corpus --sources files/corpus --sources files/profile/public-02.md style-profile.md registers.md corpus-index.md review-checklist.md response.md`. When the samples sit in the working directory root, name them explicitly: `--sources sample-01-email.md --sources sample-02-public.md`. The script ignores backticked code and fenced blocks, never uses the files being checked as sources, compares each straight double-quoted string against every supplied source with a case-sensitive substring match, and prints `MISSING <file>:<line>`. Fix every `MISSING` line, re-run until it exits 0, and do not edit any quoted string afterwards without re-running it. Without Python, run `grep -Fn -- "<quote>" <source>` for each quote.
+5. If `scripts/check_quotes.py` exists in this skill's directory, run it on every written Markdown file with every cleaned source directory or file as `--sources`, for example: `python3 scripts/check_quotes.py --sources corpus --sources files/corpus --sources files/profile/public-02.md style-profile.md registers.md corpus-index.md review-checklist.md response.md`. When the samples sit in the working directory root, name them explicitly: `--sources sample-01-email.md --sources sample-02-public.md`. The script ignores backticked code and fenced blocks, never uses the files being checked as sources, compares each straight double-quoted string against every supplied source with a case-sensitive substring match, and prints `MISSING <file>:<line>`. Fix every `MISSING` line, re-run until it exits 0, and do not edit any quoted string afterwards without re-running it. Without Python, run `grep -Fn -- "<quote>" <source>` for each quote. In a profile update where the original sources are not all supplied, never edit or delete a pre-existing quotation whose source is missing: check that every quotation you added resolves, and report any pre-existing `MISSING` line as not checkable because its source file was not supplied.
 6. Re-open every written file after the last edit and re-check. A quote that has not been searched is not verified.
 
 ### Writing mode
@@ -98,6 +98,7 @@ For writing and revision requests, output only the finished text unless the user
 - Possibly AI-assisted or uncertain texts may corroborate existing rules but must not establish a new hard rule alone.
 - Record typos and accidental errors as errors; never reproduce them as stylistic traits.
 - Test changed rules on unfamiliar prompts and texts outside the source corpus. Prefer counterexamples and register contrasts over confirmation-only testing.
+- Name the files present by their actual file names. When only part of a corpus is supplied, say that the other referenced sources are not available rather than treating them as missing: check the working directory first, and report only pre-existing missing sources as pre-existing.
 
 ## Acceptance Criteria
 
@@ -105,7 +106,7 @@ For writing and revision requests, output only the finished text unless the user
 - All four artefacts exist: corpus index, style profile, registers, and review checklist.
 - Each hard rule states its linguistic feature, function, at least two verbatim examples, scope, dosage, and a counterexample.
 - Every quotation is verifiable in the cleaned source corpus and passes the quotation verification gate: exact case, contiguous span, no joined lines.
-- Registers remain separate; unlike genres are not collapsed into one average.
+- Registers remain separate; unlike genres are not collapsed into one average. A trait seen once in each of two registers is not cross-register evidence, and no claim may say a trait holds in both registers when each has only one reliable text.
 - Uncertain provenance, English-variety uncertainty, and missing coverage are explicit.
 - When no register has two independent reliable texts, the response says so explicitly in its first lines, and every item in every artefact is labelled `provisional observation`. Never label a single-text pattern `Confirmed`, `Strong`, or `hard rule`.
 

@@ -233,6 +233,17 @@ def main() -> int:
     uncertain_section = profile.split("## Uncertain observations", 1)[1] if "## Uncertain observations" in profile else ""
     report.check("provisional observation" in uncertain_section or "Provisional observation" in uncertain_section,
                  "fixture records a provisional observation under Uncertain observations")
+    register_template = (root / "references" / "register-template.md").read_text(encoding="utf-8")
+    report.check("for a hard rule" in register_template,
+                 "register template says two examples are for a hard rule")
+    report.check("only one reliable text" in register_template
+                 and "do not use the paragraph to assert a rule" in register_template,
+                 "register template states how a single-text register is written")
+    registers = (profile_dir / "registers.md").read_text(encoding="utf-8")
+    report.check(registers.count("## Register:") == 2,
+                 "fixture registers has two register sections", str(registers.count("## Register:")))
+    report.check("hold in both registers" not in registers and "hold in both attested registers" not in registers,
+                 "fixture registers does not claim a trait holds in both registers")
 
     for path in sorted(profile_dir.glob("*.md")):
         for quote, source in quotations(path):
