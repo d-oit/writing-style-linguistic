@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Static checks for the writing-style-linguistic evals.
-
 No model calls and no network. It verifies that evals/evals.json is
 well-formed, that every fixture it names exists, that each case's premise
-holds in the fixtures, and that every quotation in the profile fixtures is a
-contiguous verbatim span of the source it cites.
+holds in the fixtures, that every quotation in the profile fixtures is a
+contiguous verbatim span of the source it cites, and that scripts/check_quotes.py
+exists, passes on the profile fixtures, and rejects a joined or absent quote.
 
 Usage: python3 evals/check.py [--root PATH]
 Exit code 0 when every check passes.
@@ -221,6 +221,18 @@ def main() -> int:
         report.check(all(field in r for r in rules), f"every hard rule states {field.rstrip(':')}")
     report.check(all(not re.search(r"Counterexamples:\s*$", r, re.MULTILINE) for r in rules),
                  "every hard rule has a counterexample entry")
+    # Every ### block under Cross-register constructions must be a hard rule; provisional
+    # observations belong under ## Uncertain observations.
+    report.check(all(HARD_RULE in r for r in rule_blocks(profile)),
+                 "every Cross-register constructions block is a hard rule")
+    template = (root / "references" / "style-profile-template.md").read_text(encoding="utf-8")
+    report.check("only for hard rules" in template,
+                 "template says the block section is only for hard rules")
+    report.check("never as a `###` block" in template,
+                 "template says uncertain observations are bullets, not blocks")
+    uncertain_section = profile.split("## Uncertain observations", 1)[1] if "## Uncertain observations" in profile else ""
+    report.check("provisional observation" in uncertain_section or "Provisional observation" in uncertain_section,
+                 "fixture records a provisional observation under Uncertain observations")
 
     for path in sorted(profile_dir.glob("*.md")):
         for quote, source in quotations(path):

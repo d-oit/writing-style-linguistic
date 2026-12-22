@@ -3,7 +3,7 @@ name: writing-style-linguistic
 description: "Build an evidence-based, register-aware profile of a person's English writing from their own corpus, then write or revise text in that documented style. Use when asked to analyse my writing style, build a style profile, write in my style, or update my style profile."
 license: CC-BY-4.0
 metadata:
-  version: 1.3.0
+  version: 1.4.0
   author: d-oit <d-oit@users.noreply.github.com>
   tags: [writing, style-analysis, linguistics, editing, text-generation]
 ---
@@ -59,7 +59,7 @@ Then:
 Create or update:
 
 - `corpus-index.md`: source inventory, provenance, metadata, and inclusion decisions.
-- `style-profile.md`: cross-register and register-specific, evidence-backed rules. For every quotation keep its source ID and check it with a fixed-string search of that source before saving. Name sources by their actual file names from the working directory.
+- `style-profile.md`: cross-register and register-specific, evidence-backed rules. A `###` block under `## Cross-register constructions` is only for a hard rule; every provisional observation goes as a bullet under `## Uncertain observations` with its source ID and a verbatim quotation. For every quotation keep its source ID and check it with a fixed-string search of that source before saving. Name sources by their actual file names from the working directory.
 - `registers.md`: communication situations and their constraints.
 - `review-checklist.md`: recurring non-author patterns, author corrections, and checks for new drafts.
 

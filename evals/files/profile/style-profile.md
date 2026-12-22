@@ -24,21 +24,10 @@
 - Practical effect on new writing: start with what changed and when.
 - Confidence: hard rule
 
-### Condition before consequence
-
-- Linguistic feature: a provided-clause precedes the main clause.
-- Communicative function: sets the condition before the outcome.
-- Verbatim evidence: "Provided the release notes are ready on Monday, we can ship on Wednesday." (sample-04-email.md)
-- Counterexamples: none attested in the email register.
-- Scope and register: internal email.
-- Dosage / observed range: provisional.
-- Distinction from similar constructions: differs from a trailing if-clause.
-- Practical effect on new writing: use sparingly.
-- Confidence: provisional observation
-
 ## Uncertain observations
 
 - Salutations vary ("Hi Alex", "Hi Priya", "Hello Tom"). Source: sample-01-email.md, sample-04-email.md, sample-05-email.md. Three occurrences, but no repeated function observed.
+- Condition before consequence: "Provided the release notes are ready on Monday, we can ship on Wednesday." (sample-04-email.md). Provisional observation: the supplied profile has one email example only, with no attested counterexample in the email register; "We can keep the old rota if the team prefers it, though that would mean two handovers." (sample-05-email.md) is the trailing-if form to contrast.
 
 ## English variety and conventions
 

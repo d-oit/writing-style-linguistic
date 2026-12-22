@@ -6,6 +6,9 @@ Usage:
     python3 scripts/check_quotes.py --sources FILE_OR_DIR [--sources ...] FILE [FILE ...]
 
 - Text inside inline code spans (`...`) and fenced code blocks is skipped.
+- A quotation wrapped across lines is checked as one string with the line
+  break read as a space; source files are matched as written, so joining two
+  separate source lines with punctuation still fails.
 - Only straight double quotes (") are checked.
 - Each quoted string is checked with an exact, case-sensitive substring search
   against the source files. Files being checked are never used as sources,
@@ -23,7 +26,7 @@ import sys
 from pathlib import Path
 
 CODE_SPAN = re.compile(r"`+[^`]*`+")
-QUOTED = re.compile(r'"([^"\n]+)"')
+QUOTED = re.compile(r'"([^"]+)"')
 ELLIPSIS = re.compile(r"…|\.\.\.")
 
 
@@ -86,6 +89,7 @@ def main() -> int:
             print(f"MISSING_FILE {path}")
             failures += 1
             continue
+        lines = []
         in_fence = False
         for lineno, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if raw.strip().startswith("```"):
@@ -93,13 +97,23 @@ def main() -> int:
                 continue
             if in_fence:
                 continue
-            for quote in QUOTED.findall(strip_code(raw)):
-                if not re.search(r"[A-Za-z]", quote):
-                    continue
-                checked += 1
-                if find_quote(quote, texts) is None:
-                    print(f'MISSING {path}:{lineno}: "{quote}"')
-                    failures += 1
+            lines.append((lineno, strip_code(raw)))
+        # Join lines so a quotation wrapped across a source line is checked whole.
+        joined = "\n".join(line for _, line in lines)
+        starts = []
+        offset = 0
+        for lineno, line in lines:
+            starts.append((offset, lineno))
+            offset += len(line) + 1
+        for match in QUOTED.finditer(joined):
+            quote = re.sub(r"\s*\n\s*", " ", match.group(1))
+            if not re.search(r"[A-Za-z]", quote):
+                continue
+            lineno = next(ln for off, ln in reversed(starts) if off <= match.start())
+            checked += 1
+            if find_quote(quote, texts) is None:
+                print(f'MISSING {path}:{lineno}: "{quote}"')
+                failures += 1
     if failures:
         print(f"{checked - failures} passed, {failures} failed")
         return 1

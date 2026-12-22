@@ -12,7 +12,7 @@
 
 ## Cross-register constructions
 
-Use this block for every proposed rule:
+Use this block only for hard rules: features supported by at least two independent, reliable texts in one register, with a documented communicative function. Every block here must end with `- Confidence: hard rule`. Do not put a provisional observation here, even when it spans both registers: put it under `## Uncertain observations` instead.
 
 ```markdown
 ### [Construction or pattern]
@@ -26,7 +26,7 @@ Use this block for every proposed rule:
 - Dosage / observed range:
 - Distinction from similar constructions:
 - Practical effect on new writing:
-- Confidence: hard rule | provisional observation
+- Confidence: hard rule
 ```
 
 ## Morphology and lexis
@@ -68,4 +68,8 @@ Report frequencies as observed ranges or guidance, never as mandatory quotas per
 
 ## Uncertain observations
 
-List features with insufficient evidence separately. They remain hypotheses and must not be forced into generated text.
+List every provisional observation here as a bullet, never as a `###` block: features with insufficient evidence, including a feature seen once in each of two registers. Each bullet gives the source ID and a verbatim quotation, and is labelled `provisional observation`. They remain hypotheses and must not be forced into generated text.
+
+```markdown
+- [Feature]: "exact contiguous span" (source-id.md). Provisional observation: [why the evidence is insufficient, e.g. one occurrence per register].
+```

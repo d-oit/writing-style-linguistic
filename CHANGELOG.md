@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 — 2026-12-22
+
+- `references/style-profile-template.md` and `SKILL.md` now state that a `###` block under `## Cross-register constructions` is only for hard rules; every provisional observation is a bullet under `## Uncertain observations` with its source ID and a verbatim quotation.
+- Moved the fixture profile's provisional "Condition before consequence" entry from a block to `## Uncertain observations`.
+- `scripts/check_quotes.py` now catches a quotation wrapped across lines in a written file while still rejecting line joins (for example "Thanks, Sam") and absent spellings.
+- `evals/check.py` now asserts that every Cross-register constructions block is a hard rule, that the template documents the placement rule, and that the fixture records a provisional observation under Uncertain observations (105 checks).
+
 ## 1.3.0 — 2026-12-22
 
 - Added the quotation verification gate: every straight double-quoted string in every written file is treated as a verbatim corpus quotation, with a mechanical fixed-string check, no joining of separate source lines, and explicit handling of absent forms.
