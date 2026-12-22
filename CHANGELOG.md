@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0 — 2026-12-22
+
+- `SKILL.md` step 7 and acceptance criteria now require the literal word `provisional` next to every dosage, frequency, count, or observed range whenever the register has fewer than roughly five independent texts, in each place it appears (rule field, `## Dosage` section, response).
+- `SKILL.md` acceptance criteria forbid describing cross-register traits as the strongest, best-supported, or most reliable evidence when each register has only one reliable text.
+- `references/style-profile-template.md` asks for the literal `provisional` label on the dosage field and every figure in `## Dosage`.
+- Fixture profile dosage now labelled provisional.
+- `evals/check.py` asserts the new skill and template wording and that the fixture dosage is labelled provisional (113 checks).
+
 ## 1.4.0 — 2026-12-22
 
 - `references/style-profile-template.md` and `SKILL.md` now state that a `###` block under `## Cross-register constructions` is only for hard rules; every provisional observation is a bullet under `## Uncertain observations` with its source ID and a verbatim quotation.

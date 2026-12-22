@@ -19,7 +19,7 @@
 - Verbatim evidence: "The new timetable takes effect on 2 June." (public-02.md); "The next update will be published on Friday." (sample-02-public.md)
 - Counterexamples: none found in the public register.
 - Scope and register: public-facing update.
-- Dosage / observed range: one opening per update.
+- Dosage / observed range: one opening per update (provisional: only two public-register texts, below the roughly five texts needed for stable guidance).
 - Distinction from similar constructions: differs from fronting a question.
 - Practical effect on new writing: start with what changed and when.
 - Confidence: hard rule

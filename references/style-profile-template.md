@@ -23,7 +23,7 @@ Use this block only for hard rules: features supported by at least two independe
 - Verbatim evidence: (exact contiguous span from the source, with its source ID; never join separate lines)
 - Counterexamples: (an attested same-function example in another form, or "none found"; never invented)
 - Scope and register:
-- Dosage / observed range:
+- Dosage / observed range: (with the literal word `provisional` when the register has fewer than roughly five independent texts)
 - Distinction from similar constructions:
 - Practical effect on new writing:
 - Confidence: hard rule
@@ -64,7 +64,7 @@ Use this block only for hard rules: features supported by at least two independe
 
 ## Dosage
 
-Report frequencies as observed ranges or guidance, never as mandatory quotas per paragraph. Rare markers must not be crowded together simply to make the output appear recognisable.
+Report frequencies as observed ranges or guidance, never as mandatory quotas per paragraph. Rare markers must not be crowded together simply to make the output appear recognisable. When a register has fewer than roughly five independent texts, every figure in this section is labelled `provisional` (for example, `Fronted Provided conditional: one to two per short internal email (provisional)`), because the figures are counts over one or two texts, not distributions.
 
 ## Uncertain observations
 

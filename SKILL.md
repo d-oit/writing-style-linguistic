@@ -3,7 +3,7 @@ name: writing-style-linguistic
 description: "Build an evidence-based, register-aware profile of a person's English writing from their own corpus, then write or revise text in that documented style. Use when asked to analyse my writing style, build a style profile, write in my style, or update my style profile."
 license: CC-BY-4.0
 metadata:
-  version: 1.4.0
+  version: 1.5.0
   author: d-oit <d-oit@users.noreply.github.com>
   tags: [writing, style-analysis, linguistics, editing, text-generation]
 ---
@@ -51,7 +51,7 @@ Then:
 4. Analyse by communicative situation and register. Do not average unlike genres into one profile.
 5. Examine English-specific morphology, lexical choice, phrase and clause structure, syntax, tense/aspect, modality, voice, cohesion, information structure, and pragmatics.
 6. Treat quantitative markers as hypotheses until supported by original examples and communicative function. Evidence must be short, verbatim quotations; prefer contiguous spans, use ellipses (…) only to omit whole sentences, and never paraphrase evidence. Pair each excerpt with its corpus-index source ID, and check every retained span in order within that same cleaned source.
-7. Document each hard rule with its function, multiple examples, scope, dosage, and counterexamples. A counterexample is an attested example of the same function in a different form (for example, the same condition-consequence relation put in the opposite order), or an attested case of the opposite behaviour. "None found" is not a counterexample. For a rule about a fronted conditional (for example a "Provided …" clause), check the same register for a trailing "if …" clause and cite it as the counterexample with the same condition-consequence function if one exists.
+7. Document each hard rule with its function, multiple examples, scope, dosage, and counterexamples. Every dosage, frequency, count, or observed range you write is provisional whenever the register has fewer than roughly five independent texts: write the literal word `provisional` next to it in every place it appears, including the `Dosage / observed range:` field, any `## Dosage` section, and the response. A counterexample is an attested example of the same function in a different form (for example, the same condition-consequence relation put in the opposite order), or an attested case of the opposite behaviour. "None found" is not a counterexample. For a rule about a fronted conditional (for example a "Provided …" clause), check the same register for a trailing "if …" clause and cite it as the counterexample with the same condition-consequence function if one exists.
 8. Produce a positive style profile and a complementary review checklist. Start the author's checklist from `references/review-checklist.md` and add only supported personal checks. A list of banned patterns never replaces a description of what the author positively does.
 9. State uncertainty and corpus gaps explicitly. Ask follow-up questions only when missing information would materially change attribution, register selection, or the result.
 10. Before saving any artefact and again after the last edit, run the quotation verification gate below on every written file: `corpus-index.md`, `style-profile.md`, `registers.md`, `review-checklist.md`, and the response.
@@ -109,6 +109,8 @@ For writing and revision requests, output only the finished text unless the user
 - Registers remain separate; unlike genres are not collapsed into one average. A trait seen once in each of two registers is not cross-register evidence, and no claim may say a trait holds in both registers when each has only one reliable text.
 - Uncertain provenance, English-variety uncertainty, and missing coverage are explicit.
 - When no register has two independent reliable texts, the response says so explicitly in its first lines, and every item in every artefact is labelled `provisional observation`. Never label a single-text pattern `Confirmed`, `Strong`, or `hard rule`.
+- Every quantitative measure, dosage, count, or observed range is written with the literal label `provisional` in each place it appears (field, section heading, or sentence) whenever its register has fewer than roughly five independent texts. Saying "below the five-text threshold" in one file does not label the figures elsewhere.
+- Never describe cross-register traits as the strongest, best-supported, or most reliable evidence when each register has only one reliable text.
 
 **Writing**
 - Output contains only the finished text unless explanation was requested.

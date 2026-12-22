@@ -244,6 +244,16 @@ def main() -> int:
                  "fixture registers has two register sections", str(registers.count("## Register:")))
     report.check("hold in both registers" not in registers and "hold in both attested registers" not in registers,
                  "fixture registers does not claim a trait holds in both registers")
+    skill_text = (root / "SKILL.md").read_text(encoding="utf-8")
+    report.check("literal word `provisional`" in skill_text,
+                 "SKILL.md requires the literal word provisional on dosage and quantitative measures")
+    report.check("Never describe cross-register traits as the strongest" in skill_text,
+                 "SKILL.md forbids calling cross-register traits the strongest evidence")
+    report.check("labelled `provisional`" in template and "with the literal word `provisional`" in template,
+                 "template requires the literal word provisional on dosage")
+    dosage_lines = [line for line in profile.splitlines() if line.startswith("- Dosage / observed range:")]
+    report.check(bool(dosage_lines) and all("provisional" in line for line in dosage_lines),
+                 "fixture profile labels its dosage as provisional", str(dosage_lines))
 
     for path in sorted(profile_dir.glob("*.md")):
         for quote, source in quotations(path):
