@@ -168,6 +168,24 @@ def main() -> int:
                      "case 3 premise: construction is not an existing hard rule")
         report.check("## Uncertain observations" in profile,
                      "case 3 premise: profile has an Uncertain observations section")
+        case3_names = {path.name for path in
+                        (evals_dir / name for name in by_id[3].get("files", [])) if path.is_file()}
+        report.check({"new-01-email.md", "new-02-public.md"} <= case3_names,
+                     "case 3 premise: the two new texts are new-01-email.md and new-02-public.md",
+                     str(sorted(case3_names)))
+        report.check(not {"sample-07-email.md", "sample-08-public.md"} & {p.name for p in corpus},
+                     "case 3 premise: no corpus file is named sample-07-email.md or sample-08-public.md")
+        for name in ("new-01-email.md", "new-02-public.md"):
+            text = (profile_dir / name).read_text(encoding="utf-8")
+            report.check(construction in text,
+                         f"case 3 premise: {name} contains the construction")
+        headings = [(profile_dir / name).read_text(encoding="utf-8").splitlines()[0]
+                    for name in ("new-01-email.md", "new-02-public.md")]
+        report.check(all(line.startswith("# Sample 0") for line in headings),
+                     "case 3 premise: headings differ from the file names",
+                     str(headings))
+        report.check(all("new-0" not in line for line in headings),
+                     "case 3 premise: headings do not repeat the file names")
 
     # Case 8 is a third-party exclusion test: one email pastes in a marketing caption.
     if 8 in by_id:

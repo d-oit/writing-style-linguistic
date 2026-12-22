@@ -2,7 +2,7 @@
 
 An evidence-based linguistic writing-style skill for AI agents. Build a register-aware profile from an author's own English corpus, then draft or revise text using documented patterns rather than generic tone imitation.
 
-**Version 1.1.0** · License: CC-BY-4.0.
+**Version 1.2.0** · License: CC-BY-4.0.
 
 ## What it does
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.0 — 2026-12-21
+
+- Added case 8: a pasted marketing caption must be excluded as third-party material, and promotional words must not be listed as the author's traits.
+- Added fixture `evals/files/corpus/sample-06-email.md` (author email with a blockquoted caption).
+- Writing mode now states a two-sentence minimum for a short update when the brief contains more than one fact, and asks the agent not to draft while requesting a missing-register sample.
+- Quotation rules now cover every quoted word list, label and spelling example, forbid joining separate lines, and require exact case and spelling.
+- Analysis mode must use actual file names from the working directory and treat trailing if-clauses as counterexamples to fronted Provided-rules.
+- Counterexample definition clarified: attested same-function in another form, or attested opposite behaviour; "none found" is not a counterexample.
+- `evals/check.py` extended to 96 checks, including case 3 source-name premises and case 8 third-party premises.
+
 ## 1.1.0 — 2026-12-20
 
 - Eval case 1 now expects restraint: no hard rules from one text per register, provisional observations only.

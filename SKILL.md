@@ -3,7 +3,7 @@ name: writing-style-linguistic
 description: "Build an evidence-based, register-aware profile of a person's English writing from their own corpus, then write or revise text in that documented style. Use when asked to analyse my writing style, build a style profile, write in my style, or update my style profile."
 license: CC-BY-4.0
 metadata:
-  version: 1.1.0
+  version: 1.2.0
   author: d-oit <d-oit@users.noreply.github.com>
   tags: [writing, style-analysis, linguistics, editing, text-generation]
 ---
@@ -51,15 +51,15 @@ Then:
 4. Analyse by communicative situation and register. Do not average unlike genres into one profile.
 5. Examine English-specific morphology, lexical choice, phrase and clause structure, syntax, tense/aspect, modality, voice, cohesion, information structure, and pragmatics.
 6. Treat quantitative markers as hypotheses until supported by original examples and communicative function. Evidence must be short, verbatim quotations; prefer contiguous spans, use ellipses (…) only to omit whole sentences, and never paraphrase evidence. Pair each excerpt with its corpus-index source ID, and check every retained span in order within that same cleaned source.
-7. Document each hard rule with its function, multiple examples, scope, dosage, and counterexamples. A counterexample is an attested example of the same function in a different form (for example, the same condition-consequence relation put in the opposite order), or an attested case of the opposite behaviour. "None found" is not a counterexample.
+7. Document each hard rule with its function, multiple examples, scope, dosage, and counterexamples. A counterexample is an attested example of the same function in a different form (for example, the same condition-consequence relation put in the opposite order), or an attested case of the opposite behaviour. "None found" is not a counterexample. For a rule about a fronted conditional (for example a "Provided …" clause), check the same register for a trailing "if …" clause and cite it as the counterexample with the same condition-consequence function if one exists.
 8. Produce a positive style profile and a complementary review checklist. Start the author's checklist from `references/review-checklist.md` and add only supported personal checks. A list of banned patterns never replaces a description of what the author positively does.
 9. State uncertainty and corpus gaps explicitly. Ask follow-up questions only when missing information would materially change attribution, register selection, or the result.
-10. Before saving any artefact, verify every quoted string mechanically, not only the lines labelled as evidence: search the named cleaned source for each quoted word or phrase with an exact, case-sensitive fixed-string search and confirm it matches a contiguous span. This includes spelling examples, short word lists, labels, and descriptions of greetings or sign-offs. Never join text from separate lines with punctuation or use a phrase that is not in the source (for example, a spelling variant such as "recognised" that does not occur, or "Thanks, Sam" when the source has "Thanks," and "Sam" on separate lines). Quote each source line separately with its own source ID, or use a line break exactly as in the source. If a quote fails, correct it to the exact source text or remove it.
+10. Before saving any artefact, verify every quoted string mechanically, not only the lines labelled as evidence: search the named cleaned source for each quoted word or phrase with an exact, case-sensitive fixed-string search and confirm it matches a contiguous span. This includes spelling examples, short word lists, labels, and descriptions of greetings or sign-offs. Every form in a quoted word list must appear exactly as written in the source, with the same capitalisation and spelling; if a form does not occur (because of case or spelling), do not put it in quotation marks: either drop it or write it without quotes as absent. Never join text from separate lines with punctuation: quote each source line separately with its own source ID, or use a line break exactly as in the source. Never cite a file name that is not present in the working directory: use the actual file names, not a title from inside the file. If a quote fails, correct it to the exact source text or remove it.
 
 Create or update:
 
 - `corpus-index.md`: source inventory, provenance, metadata, and inclusion decisions.
-- `style-profile.md`: cross-register and register-specific, evidence-backed rules. For every quotation keep its source ID and check it with a fixed-string search of that source before saving.
+- `style-profile.md`: cross-register and register-specific, evidence-backed rules. For every quotation keep its source ID and check it with a fixed-string search of that source before saving. Name sources by their actual file names from the working directory.
 - `registers.md`: communication situations and their constraints.
 - `review-checklist.md`: recurring non-author patterns, author corrections, and checks for new drafts.
 
