@@ -2,7 +2,7 @@
 
 An evidence-based linguistic writing-style skill for AI agents. Build a register-aware profile from an author's own English corpus, then draft or revise text using documented patterns rather than generic tone imitation.
 
-**Version 1.5.0** · License: CC-BY-4.0.
+**Version 1.6.0** · License: CC-BY-4.0.
 
 ## What it does
 
@@ -65,7 +65,7 @@ Use the repeatable cases in `evals/evals.json` and the validators documented for
 python3 evals/check.py
 ```
 
-`scripts/check_quotes.py` is the quotation gate the skill tells agents to run; it prints `MISSING <file>:<line>` for every double-quoted string that is not a contiguous, case-sensitive span of the supplied sources and exits non-zero:
+`scripts/check_quotes.py` is the quotation gate the skill tells agents to run. It checks every double-quoted string with an exact, case-sensitive search and compares it only against the source files named on the same line: `MISATTRIBUTED <file>:<line>` when the quote occurs only in a different supplied source, `UNATTRIBUTED <file>:<line>` when the line names no source, and `MISSING <file>:<line>` when it occurs in no supplied source. It exits non-zero on any of them:
 
 ```bash
 python3 scripts/check_quotes.py --sources corpus --sources files/corpus style-profile.md registers.md corpus-index.md review-checklist.md

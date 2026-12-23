@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.0 — 2026-12-23
+
+- `scripts/check_quotes.py` now verifies source attribution, not only corpus membership. A quotation is checked only against the source file names written on its own line(s): it prints `MISATTRIBUTED <file>:<line>` when the quote occurs only in a different supplied source than the names on that line, `UNATTRIBUTED <file>:<line>` when the line names no source, and `MISSING <file>:<line>` when it occurs in no supplied source. Exit code 1 on any of these.
+- `SKILL.md` quotation verification gate now requires every quotation to be paired with its own source file name on the same line (a line quoting two sources names both), and documents the three script verdicts.
+- `references/corpus-preparation.md` and `references/style-profile-template.md` require the source ID on the same line as its quotation.
+- Fixture profile's weekday quotation now names its sources (`"Friday" in sample-02-public.md, "Monday" and "Tuesday" in sample-04-email.md`).
+- `evals/check.py` now probes that `scripts/check_quotes.py` reports `MISATTRIBUTED` and `UNATTRIBUTED` for wrongly placed or source-less quotations and accepts a correctly attributed one (115 checks).
+
 ## 1.5.0 — 2026-12-22
 
 - `SKILL.md` step 7 and acceptance criteria now require the literal word `provisional` next to every dosage, frequency, count, or observed range whenever the register has fewer than roughly five independent texts, in each place it appears (rule field, `## Dosage` section, response).

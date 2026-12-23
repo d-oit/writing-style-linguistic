@@ -287,6 +287,28 @@ def main() -> int:
                           and '"recognised"' in probe_result.stdout,
                           "scripts/check_quotes.py rejects joined and absent quotes",
                           probe_result.stdout.strip()[-300:])
+            # A quote attributed to the wrong named source must be MISATTRIBUTED, and an
+            # unattributed quote must be UNATTRIBUTED; a correctly attributed one passes.
+            probe2 = Path(tmp) / "probe2.md"
+            probe2.write_text(
+                'Wrong: "The new timetable takes effect on 2 June." (sample-02-public.md)\n'
+                'No source: "The next update will be published on Friday."\n',
+                encoding="utf-8")
+            probe2_result = subprocess.run([sys.executable, str(script), *sources, str(probe2)],
+                                            capture_output=True, text=True)
+            report.check(probe2_result.returncode == 1
+                          and 'MISATTRIBUTED' in probe2_result.stdout
+                          and 'UNATTRIBUTED' in probe2_result.stdout,
+                          "scripts/check_quotes.py reports MISATTRIBUTED and UNATTRIBUTED quotes",
+                          probe2_result.stdout.strip()[-300:])
+            probe3 = Path(tmp) / "probe3.md"
+            probe3.write_text('Right: "The next update will be published on Friday." (sample-02-public.md)\n',
+                               encoding="utf-8")
+            probe3_result = subprocess.run([sys.executable, str(script), *sources, str(probe3)],
+                                            capture_output=True, text=True)
+            report.check(probe3_result.returncode == 0,
+                          "scripts/check_quotes.py accepts a quote attributed to its real source",
+                          probe3_result.stdout.strip()[-300:])
 
     return report.finish()
 

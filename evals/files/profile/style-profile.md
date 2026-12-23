@@ -34,4 +34,4 @@
 - Spelling: UK English
 - Punctuation: spaced en dash for ranges (9 am–5 pm)
 - Quotation marks: double
-- Date, time, and number formatting: "Friday", "Monday", "Tuesday"
+- Date, time, and number formatting: weekday names ("Friday" in sample-02-public.md, "Monday" and "Tuesday" in sample-04-email.md)
