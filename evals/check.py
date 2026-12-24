@@ -372,11 +372,19 @@ def main() -> int:
                  "SKILL.md forbids naming the skill in user-facing responses")
     report.check("name that register in the block title" in skill_text,
                  "SKILL.md requires register-named hard-rule block titles")
+    report.check("never model an uncertain text as its own register" in skill_text
+                 and "never modelled as a register" in skill_text,
+                 "SKILL.md keeps uncertain texts out of registers and profile evidence")
+    report.check("not modelled as a register" in " ".join(by_id[1]["assertions"])
+                 and "not modelled as a register" in " ".join(by_id[8]["assertions"]),
+                 "cases 1 and 8 pin the uncertain-text register rule in their assertions")
     report.check("whole-word" in template and "name that register in the block title" in template,
                  "template mandates whole-word counts and register-named block titles")
     corpus_prep = (root / "references" / "corpus-preparation.md").read_text(encoding="utf-8")
     report.check("whole-word" in corpus_prep,
                  "corpus-preparation mandates whole-word counts")
+    report.check("never modelled as a register" in corpus_prep,
+                 "corpus-preparation keeps class 3 texts out of registers and observations")
     methodology = (root / "references" / "analysis-methodology.md").read_text(encoding="utf-8")
     report.check("whole-word" in methodology,
                  "analysis-methodology mandates whole-word counts")

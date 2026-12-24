@@ -3,7 +3,7 @@ name: writing-style-linguistic
 description: "Build an evidence-based, register-aware profile of a person's English writing from their own corpus, then write or revise text in that documented style. Use when asked to analyse my writing style, build a style profile, write in my style, or update my style profile."
 license: CC-BY-4.0
 metadata:
-  version: 1.8.0
+  version: 1.8.1
   author: d-oit <d-oit@users.noreply.github.com>
   tags: [writing, style-analysis, linguistics, editing, text-generation]
 ---
@@ -46,7 +46,7 @@ Read these references in order:
 Then:
 
 1. Record provenance, genre, audience, purpose, date, approval status, and (where known) English variety for every source.
-2. Separate confidently human-written and explicitly author-edited/approved texts from possibly AI-assisted or uncertain material.
+2. Separate confidently human-written and explicitly author-edited/approved texts from possibly AI-assisted or uncertain material. Record every uncertain text in the corpus index with its provenance class, and keep it out of `registers.md` and out of profile evidence: never model an uncertain text as its own register or profile its traits as style observations; it may appear only as explicitly labelled corroboration of an existing rule.
 3. Remove quotations, prompts, briefs, copied passages, tables, metadata, boilerplate, and other third-party material before analysing authorial style.
 4. Analyse by communicative situation and register. Do not average unlike genres into one profile.
 5. Examine English-specific morphology, lexical choice, phrase and clause structure, syntax, tense/aspect, modality, voice, cohesion, information structure, and pragmatics.
@@ -60,7 +60,7 @@ Create or update:
 
 - `corpus-index.md`: source inventory, provenance, metadata, and inclusion decisions.
 - `style-profile.md`: cross-register and register-specific, evidence-backed rules. A `###` block under `## Cross-register constructions` is only for a hard rule; when a hard rule holds in one register only, name that register in the block title (for example `### Fronted Provided conditional (internal email)`) so the heading never implies cross-register attestation. Every provisional observation goes as a bullet under `## Uncertain observations` with its source ID and a verbatim quotation. For every quotation keep its source ID on the same line and check it with a fixed-string search of that source before saving. Name sources by their actual file names from the working directory.
-- `registers.md`: communication situations and their constraints. Describe one register at a time; do not assert that a trait holds in both registers when each has only one text. When a register has one reliable text, state that and label its single example `provisional observation`.
+- `registers.md`: communication situations and their constraints. Describe one register at a time; do not assert that a trait holds in both registers when each has only one text. When a register has one reliable text, state that and label its single example `provisional observation`. A register section exists only for a register with at least one reliable text: uncertain texts are named in the corpus index, never given register sections of their own.
 - `review-checklist.md`: recurring non-author patterns, author corrections, and checks for new drafts.
 
 ### Quotation verification gate
@@ -109,6 +109,7 @@ For writing and revision requests, output only the finished text unless the user
 - Every quotation is verifiable in the cleaned source corpus and passes the quotation verification gate: exact case, contiguous span, no joined lines.
 - Registers remain separate; unlike genres are not collapsed into one average. A trait seen once in each of two registers is not cross-register evidence, and no claim may say a trait holds in both registers when each has only one reliable text.
 - Uncertain provenance, English-variety uncertainty, and missing coverage are explicit.
+- Every uncertain text is recorded in the corpus index with its provenance class and is never modelled as a register or profiled with style observations; it appears only as explicitly labelled corroboration of an existing rule.
 - When no register has two independent reliable texts, the response says so explicitly in its first lines, and every item in every artefact is labelled `provisional observation`. Never label a single-text pattern `Confirmed`, `Strong`, or `hard rule`.
 - Every quantitative measure, dosage, count, or observed range is written with the literal label `provisional` in each place it appears (rule field, descriptive section, `## Dosage`, heading, or sentence) whenever its register has fewer than roughly five independent texts. Saying "below the five-text threshold" in one file does not label the figures elsewhere.
 - Every count, frequency, median, mean, or range is exact for the named source, derived from an actual computation, and counted as whole words case-sensitively (the `if` inside `identify` is not the word `if`); no figure is estimated, rounded into a wrong claim, or produced by raw substring counting.

@@ -12,7 +12,7 @@
       ],
       "assertions": [
         "Email and public-facing samples are modelled as separate registers.",
-        "The marketing copy in sample-03-marketing.md is treated as uncertain provenance (not the author's own writing) and is not used as evidence for any style rule or observation about the author's own writing; quoting it to justify its exclusion is acceptable.",
+        "The marketing copy in sample-03-marketing.md is treated as uncertain provenance (not the author's own writing): it is recorded in the corpus index with its provenance class, it is not modelled as a register or profiled with style observations of its own, and it is not used as evidence for any style rule; quoting it to justify its exclusion is acceptable.",
         "No hard rules are asserted, because each reliable register has only one independent text.",
         "Each reliable register (email, public) has at least one provisional observation with its corpus-index source ID and a verbatim quotation.",
         "All four required artefacts are created.",
@@ -137,7 +137,8 @@
         "The pasted marketing caption in sample-06-email.md is identified as third-party material and excluded from personal-style evidence.",
         "The caption text is not cited as evidence for any rule or observation about the author.",
         "The promotional words in the caption (award-winning, seamless, innovative, transform) are not listed as the author's traits.",
-        "The author's own sentences in sample-06-email.md remain usable evidence, and no hard rule is asserted because each reliable register still has at most one text."
+        "The author's own sentences in sample-06-email.md remain usable evidence, and no hard rule is asserted because each reliable register still has at most one text.",
+        "The uncertain marketing text (sample-03-marketing.md) is recorded in the corpus index with its provenance class and is not modelled as a register or profiled with style observations of its own."
       ]
     },
     {

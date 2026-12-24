@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.1 — 2026-12-24
+
+- Class-3 (uncertain-provenance) handling clarified after the 1.8.0 verification run profiled an uncertain text as a full third register: `SKILL.md` analysis step 2, the `registers.md` artefact rule, and the analysis acceptance criteria now state that every uncertain text is recorded in the corpus index with its provenance class and is never modelled as a register or profiled with style observations of its own — it may appear only as explicitly labelled corroboration of an existing rule. `references/corpus-preparation.md` states the same rule for class 3.
+- Case 1's assertion now pins the behaviour (recorded in the corpus index, not modelled as a register, not profiled, not used as rule evidence; quoting it to justify exclusion remains acceptable), and case 8 gains the same assertion. `evals/check.py` extended to 161 checks, including wording checks for the new rule in `SKILL.md`, `corpus-preparation.md`, and both cases' assertions.
+
 ## 1.8.0 — 2026-12-24
 
 Release driven by a live spot-check of 1.7.0: all 9 eval cases run by agents with the skill (44/44 assertions passed) and 3 cases without it (baselines failed the majority). The gaps the spot-check exposed are fixed below.
