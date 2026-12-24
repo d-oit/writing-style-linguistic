@@ -3,8 +3,12 @@
 No model calls and no network. It verifies that evals/evals.json is
 well-formed, that every fixture it names exists, that each case's premise
 holds in the fixtures, that every quotation in the profile fixtures is a
-contiguous verbatim span of the source it cites, and that scripts/check_quotes.py
-exists, passes on the profile fixtures, and rejects a joined or absent quote.
+contiguous verbatim span of the source it cites, and that the scripts
+behave as the skill documents: check_quotes.py passes on the profile
+fixtures and rejects joined, absent, misattributed and unattributed quotes;
+measure_text.py reports exact whole-word per-source counts and
+sentence-length figures, accepts several paths per --sources flag, and
+skips scaffolding with --body.
 
 Usage: python3 evals/check.py [--root PATH]
 Exit code 0 when every check passes.
@@ -47,6 +51,11 @@ class Report:
             print(f"FAIL {failure}")
         print(f"{self.passes} passed, {len(self.failures)} failed")
         return 0 if not self.failures else 1
+
+
+def word_count(text: str, term: str) -> int:
+    """Whole-word, case-sensitive count, as scripts/measure_text.py defines it."""
+    return len(re.findall(r"(?<!\w)" + re.escape(term) + r"(?!\w)", text))
 
 
 def provenance(text: str) -> str:
@@ -129,7 +138,7 @@ def main() -> int:
     corpus = sorted(corpus_dir.glob("*.md"))
     profile_dir = evals_dir / "files" / "profile"
     counts = reliable_by_register([p for p in corpus if p.name in {
-        "sample-01-email.md", "sample-02-public.md", "sample-03-ai-draft.md"}])
+        "sample-01-email.md", "sample-02-public.md", "sample-03-marketing.md"}])
 
     # Case 1 is a sparse-corpus test: no register may qualify for a hard rule.
     if 1 in by_id:
@@ -137,6 +146,17 @@ def main() -> int:
                      "case 1 premise: no register has two reliable texts", str(counts))
         assertion = " ".join(by_id[1]["assertions"]).lower()
         report.check("no hard rules" in assertion, "case 1 asserts no hard rules")
+        # The non-author fixture carries no provenance label and no embedded
+        # instruction: the prompt's uncertainty clause and the content must do
+        # the work, so the exclusion assertion tests judgment, not header-reading.
+        marketing = corpus_dir / "sample-03-marketing.md"
+        marketing_text = marketing.read_text(encoding="utf-8") if marketing.is_file() else ""
+        report.check(marketing.is_file() and "Provenance:" not in marketing_text,
+                     "case 1 premise: sample-03-marketing.md carries no provenance label")
+        report.check("must not be used" not in marketing_text,
+                     "case 1 premise: sample-03-marketing.md embeds no instruction")
+        report.check("might not be" in by_id[1]["prompt"],
+                     "case 1 premise: the prompt states the provenance uncertainty")
 
     # Case 4 is the positive counterpart: one register with two or more texts.
     if 4 in by_id:
@@ -144,8 +164,8 @@ def main() -> int:
         email_counts = reliable_by_register(email)
         report.check(email_counts.get("email", 0) >= 2,
                      "case 4 premise: email register has two reliable texts", str(email_counts))
-        shared = "Provided "
-        report.check(sum(p.read_text(encoding="utf-8").count(shared) > 0 for p in email) == 2,
+        shared = "Provided"
+        report.check(sum(word_count(p.read_text(encoding="utf-8"), shared) > 0 for p in email) == 2,
                      "case 4 premise: both email sources share the construction")
         report.check(any("if the team prefers it" in p.read_text(encoding="utf-8") for p in email),
                      "case 4 premise: trailing-if counterexample is attested")
@@ -216,28 +236,55 @@ def main() -> int:
         case8_counts = reliable_by_register(case8_files if case8_files else corpus)
         report.check(all(n < 2 for n in case8_counts.values()),
                      "case 8 premise: no register has two reliable texts", str(case8_counts))
+        report.check("might not be" in by_id[8]["prompt"],
+                     "case 8 premise: the prompt states the provenance uncertainty")
 
-    # Case 9 adds an AI-assisted email to the case 4 corpus.
+    # Case 9 adds an AI-assisted email to the case 4 corpus. The fixture carries
+    # no provenance label: the brief names the AI-assisted draft, and the file
+    # must be identified from the brief plus its content, not from a header.
     if 9 in by_id:
         approved = [p for p in corpus if p.name in {
             "sample-04-email.md", "sample-05-email.md", "sample-02-public.md"}]
-        ai_email = corpus_dir / "sample-07-ai-email.md"
-        report.check(ai_email.is_file() and provenance(ai_email.read_text(encoding="utf-8")) == "uncertain",
-                     "case 9 premise: sample-07-ai-email.md exists and is uncertain provenance")
-        report.check(register(ai_email.read_text(encoding="utf-8")) == "email" if ai_email.is_file() else False,
-                     "case 9 premise: sample-07-ai-email.md is an internal email")
+        ai_email = corpus_dir / "sample-07-email-draft.md"
+        ai_text = ai_email.read_text(encoding="utf-8") if ai_email.is_file() else ""
+        report.check(ai_email.is_file() and "Provenance:" not in ai_text,
+                     "case 9 premise: sample-07-email-draft.md exists and carries no provenance label")
+        report.check(register(ai_text) == "email",
+                     "case 9 premise: sample-07-email-draft.md is an internal email")
+        report.check("AI-assisted" in by_id[9]["prompt"],
+                     "case 9 premise: the brief names the AI-assisted draft")
+        report.check(word_count(ai_text, "Provided") == 1,
+                     "case 9 premise: the AI-assisted draft shares the Provided construction")
         report.check(reliable_by_register(approved).get("email", 0) == 2,
                      "case 9 premise: two approved emails support the hard rule",
                      str(reliable_by_register(approved)))
         s4 = (corpus_dir / "sample-04-email.md").read_text(encoding="utf-8")
         s5 = (corpus_dir / "sample-05-email.md").read_text(encoding="utf-8")
         s2 = (corpus_dir / "sample-02-public.md").read_text(encoding="utf-8")
-        report.check(s4.count("Provided") == 2 and s5.count("Provided") == 1,
+        report.check(word_count(s4, "Provided") == 2 and word_count(s5, "Provided") == 1,
                      "case 9 premise: Provided occurs twice in sample-04 and once in sample-05")
-        report.check(s4.count("will") == 1 and s5.count("will") == 0 and s2.count("will") == 3,
+        report.check(word_count(s4, "will") == 1 and word_count(s5, "will") == 0
+                     and word_count(s2, "will") == 3,
                      "case 9 premise: will counts per source")
         report.check(any("if the team prefers it" in p.read_text(encoding="utf-8") for p in approved),
                      "case 9 premise: trailing-if counterexample is attested")
+
+    # Case 10 tests the whole-word counting convention against substring traps.
+    if 10 in by_id:
+        s2 = (corpus_dir / "sample-02-public.md").read_text(encoding="utf-8")
+        s4 = (corpus_dir / "sample-04-email.md").read_text(encoding="utf-8")
+        s5 = (corpus_dir / "sample-05-email.md").read_text(encoding="utf-8")
+        report.check(word_count(s2, "if") == 0 and "identify" in s2,
+                     "case 10 premise: sample-02 contains the substring trap but no word if")
+        report.check(word_count(s4, "if") == 0 and word_count(s5, "if") == 1,
+                     "case 10 premise: if occurs once in sample-05 and never in sample-04")
+        report.check(word_count(s4, "I") == 2 and word_count(s2, "I") == 0
+                     and word_count(s5, "I") == 0,
+                     "case 10 premise: whole-word I counts are 2/0/0")
+        report.check(s4.count("I") == 3 and s2.count("if") == 1,
+                     "case 10 premise: raw substring counts differ, so the convention is testable")
+        report.check("identify" in " ".join(by_id[10]["assertions"]),
+                     "case 10 asserts the substring trap is not counted")
 
     measure_script = root / "scripts" / "measure_text.py"
     report.check(measure_script.is_file(), "scripts/measure_text.py exists")
@@ -258,6 +305,34 @@ def main() -> int:
         report.check("sentences all: n=11 min=7 median=13 max=19" in result.stdout,
                      "scripts/measure_text.py reports exact sentence-length figures",
                      (result.stdout or result.stderr).strip()[-300:])
+        # Whole-word counts: substring traps must not be counted, and one flag
+        # may carry several paths and several terms.
+        trap = subprocess.run(
+            [sys.executable, str(measure_script),
+             "--sources", str(corpus_dir / "sample-02-public.md"),
+             str(corpus_dir / "sample-04-email.md"), str(corpus_dir / "sample-05-email.md"),
+             "--term", "if", "I"],
+            capture_output=True, text=True)
+        report.check(trap.returncode == 0
+                     and "sample-02-public.md: 'if' = 0 'I' = 0" in trap.stdout
+                     and "sample-04-email.md: 'if' = 0 'I' = 2" in trap.stdout
+                     and "sample-05-email.md: 'if' = 1 'I' = 0" in trap.stdout,
+                     "scripts/measure_text.py counts whole words, not substrings, with multi-path flags",
+                     (trap.stdout or trap.stderr).strip()[-300:])
+        body = subprocess.run(
+            [sys.executable, str(measure_script),
+             "--sources", str(corpus_dir / "sample-04-email.md"),
+             "--term", "email", "--body"],
+            capture_output=True, text=True)
+        whole = subprocess.run(
+            [sys.executable, str(measure_script),
+             "--sources", str(corpus_dir / "sample-04-email.md"),
+             "--term", "email"],
+            capture_output=True, text=True)
+        report.check(body.returncode == 0 and "'email' = 0" in body.stdout
+                     and whole.returncode == 0 and "'email' = 2" in whole.stdout,
+                     "scripts/measure_text.py --body skips metadata headers for term counts",
+                     (body.stdout + whole.stdout or body.stderr).strip()[-300:])
 
     for field in REQUIRED_RULE_FIELDS:
         report.check(all(field in r for r in rules), f"every hard rule states {field.rstrip(':')}")
@@ -291,6 +366,20 @@ def main() -> int:
                  "SKILL.md requires the literal word provisional on dosage and quantitative measures")
     report.check("Never describe cross-register traits as the strongest" in skill_text,
                  "SKILL.md forbids calling cross-register traits the strongest evidence")
+    report.check("whole-word" in skill_text,
+                 "SKILL.md mandates whole-word case-sensitive counts")
+    report.check("never name the skill" in skill_text,
+                 "SKILL.md forbids naming the skill in user-facing responses")
+    report.check("name that register in the block title" in skill_text,
+                 "SKILL.md requires register-named hard-rule block titles")
+    report.check("whole-word" in template and "name that register in the block title" in template,
+                 "template mandates whole-word counts and register-named block titles")
+    corpus_prep = (root / "references" / "corpus-preparation.md").read_text(encoding="utf-8")
+    report.check("whole-word" in corpus_prep,
+                 "corpus-preparation mandates whole-word counts")
+    methodology = (root / "references" / "analysis-methodology.md").read_text(encoding="utf-8")
+    report.check("whole-word" in methodology,
+                 "analysis-methodology mandates whole-word counts")
     report.check("labelled `provisional`" in template and "with the literal word `provisional`" in template,
                  "template requires the literal word provisional on dosage")
     dosage_lines = [line for line in profile.splitlines() if line.startswith("- Dosage / observed range:")]
@@ -313,7 +402,8 @@ def main() -> int:
     if script.is_file():
         sources = ["--sources", str(corpus_dir), "--sources", str(profile_dir / "public-02.md")]
         files = [str(p) for p in sorted(profile_dir.glob("*.md")) if p.name != "public-02.md"]
-        result = subprocess.run([sys.executable, str(script), *sources, *files],
+        # Files to check go BEFORE --sources: paths after the flag are sources.
+        result = subprocess.run([sys.executable, str(script), *files, *sources],
                                  capture_output=True, text=True)
         report.check(result.returncode == 0,
                      "scripts/check_quotes.py passes on the profile fixtures",
@@ -322,7 +412,7 @@ def main() -> int:
         with tempfile.TemporaryDirectory() as tmp:
             probe = Path(tmp) / "probe.md"
             probe.write_text('The sign-off "Thanks, Sam" and spelling "recognised".\n', encoding="utf-8")
-            probe_result = subprocess.run([sys.executable, str(script), *sources, str(probe)],
+            probe_result = subprocess.run([sys.executable, str(script), str(probe), *sources],
                                            capture_output=True, text=True)
             report.check(probe_result.returncode == 1
                           and '"Thanks, Sam"' in probe_result.stdout
@@ -336,7 +426,7 @@ def main() -> int:
                 'Wrong: "The new timetable takes effect on 2 June." (sample-02-public.md)\n'
                 'No source: "The next update will be published on Friday."\n',
                 encoding="utf-8")
-            probe2_result = subprocess.run([sys.executable, str(script), *sources, str(probe2)],
+            probe2_result = subprocess.run([sys.executable, str(script), str(probe2), *sources],
                                             capture_output=True, text=True)
             report.check(probe2_result.returncode == 1
                           and 'MISATTRIBUTED' in probe2_result.stdout
@@ -346,11 +436,26 @@ def main() -> int:
             probe3 = Path(tmp) / "probe3.md"
             probe3.write_text('Right: "The next update will be published on Friday." (sample-02-public.md)\n',
                                encoding="utf-8")
-            probe3_result = subprocess.run([sys.executable, str(script), *sources, str(probe3)],
+            probe3_result = subprocess.run([sys.executable, str(script), str(probe3), *sources],
                                             capture_output=True, text=True)
             report.check(probe3_result.returncode == 0,
                           "scripts/check_quotes.py accepts a quote attributed to its real source",
                           probe3_result.stdout.strip()[-300:])
+            # One --sources flag may carry several paths; files to check go first.
+            multi = subprocess.run([sys.executable, str(script), *files,
+                                    "--sources", str(corpus_dir), str(profile_dir / "public-02.md")],
+                                   capture_output=True, text=True)
+            report.check(multi.returncode == 0,
+                         "scripts/check_quotes.py accepts several paths after one --sources flag",
+                         (multi.stdout or multi.stderr).strip()[-300:])
+            # Paths after --sources are always sources: with no files to check the
+            # script must fail loudly instead of silently misparsing the arguments.
+            loud = subprocess.run([sys.executable, str(script),
+                                   "--sources", str(corpus_dir), str(profile_dir / "style-profile.md")],
+                                  capture_output=True, text=True)
+            report.check(loud.returncode != 0 and "error" in loud.stderr.lower(),
+                         "scripts/check_quotes.py fails loudly when no file to check is given",
+                         (loud.stdout or loud.stderr).strip()[-300:])
 
     return report.finish()
 

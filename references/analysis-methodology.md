@@ -42,7 +42,7 @@ Record US, UK, Canadian, Australian, or another stated variety; spelling; punctu
 
 When the corpus is large enough, examine words and sentences per source; sentence-length distributions; questions, fragments, and imperative frequency; clause types; passive voice, modals, hedges, boosters, and discourse markers; sentence openings and paragraph length; lexical diversity, collocations, and phrase frames; and distributions by register, genre, and variety.
 
-Normalise rates as proportions or per 1,000 words. Test every frequency against original examples and counterexamples. Include short verbatim quotations; never paraphrase evidence.
+Count every frequency as whole-word tokens, case-sensitively, over the named cleaned source — the word `if` is not the `if` inside `identify` — and state the convention with the figure; raw substring counts are not acceptable figures. Normalise rates as proportions or per 1,000 words. Test every frequency against original examples and counterexamples. Include short verbatim quotations; never paraphrase evidence.
 
 ## 10. Contrastive validation
 

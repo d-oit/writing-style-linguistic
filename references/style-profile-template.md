@@ -12,7 +12,7 @@
 
 ## Cross-register constructions
 
-Use this block only for hard rules: features supported by at least two independent, reliable texts in one register, with a documented communicative function. Every block here must end with `- Confidence: hard rule`. Do not put a provisional observation here, even when it spans both registers: put it under `## Uncertain observations` instead.
+Use this block only for hard rules: features supported by at least two independent, reliable texts in one register, with a documented communicative function. Every block here must end with `- Confidence: hard rule`. When a hard rule holds in one register only, name that register in the block title (for example `### Fronted Provided conditional (internal email)`) so the heading never implies cross-register attestation. Do not put a provisional observation here, even when it spans both registers: put it under `## Uncertain observations` instead.
 
 ```markdown
 ### [Construction or pattern]
@@ -66,7 +66,7 @@ Use this block only for hard rules: features supported by at least two independe
 
 Report frequencies as observed ranges or guidance, never as mandatory quotas per paragraph. Rare markers must not be crowded together simply to make the output appear recognisable. When a register has fewer than roughly five independent texts, every figure in this section is labelled `provisional` (for example, `Fronted Provided conditional: one to two per short internal email (provisional)`), because the figures are counts over one or two texts, not distributions.
 
-Counts and ranges must be exact for each source you name: count the occurrences in the named cleaned source with an exact, case-sensitive search before writing a number, and never write a range or median that you did not compute. If two sources differ (for example one email has two occurrences of a construction and the other has none), report each source's figure separately. The literal word `provisional` is required next to every count, median, mean, or range in descriptive sections as well, not only in this section.
+Counts and ranges must be exact for each source you name: count the occurrences in the named cleaned source as whole-word tokens, case-sensitively (the word `if` is not the `if` inside `identify`), before writing a number, state the convention next to the figure or in a method note, and never write a range or median that you did not compute. Raw substring counts are not acceptable figures. If two sources differ (for example one email has two occurrences of a construction and the other has none), report each source's figure separately. The literal word `provisional` is required next to every count, median, mean, or range in descriptive sections as well, not only in this section.
 
 ## Uncertain observations
 

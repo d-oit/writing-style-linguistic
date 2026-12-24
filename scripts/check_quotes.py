@@ -3,7 +3,13 @@
 verbatim in the source named next to it.
 
 Usage:
-    python3 scripts/check_quotes.py --sources FILE_OR_DIR [--sources ...] FILE [FILE ...]
+    python3 scripts/check_quotes.py FILE [FILE ...] --sources FILE_OR_DIR [FILE_OR_DIR ...] [--sources ...]
+
+--sources accepts several paths after one flag and also repeated flags. Put
+the files to check BEFORE --sources (or between repeated --sources flags):
+paths after --sources are always read as sources, never as files to check,
+so a shell glob that expands after --sources can no longer silently turn
+files to check into sources.
 
 - Text inside inline code spans (`...`) and fenced code blocks is skipped.
 - A quotation wrapped across lines is checked as one string with the line
@@ -78,13 +84,16 @@ def find_quote(quote: str, texts: list[tuple[Path, str]]) -> tuple[Path, int] | 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sources", action="append", default=[], type=Path,
-                        help="source file or directory (repeatable)")
-    parser.add_argument("files", nargs="+", type=Path, help="Markdown files to check")
+    parser.add_argument("--sources", action="append", nargs="+", default=[], type=Path,
+                        help="source file(s) or directory(ies); several paths per flag and "
+                             "repeated flags are both accepted. Put the files to check "
+                             "before --sources so they are not read as sources")
+    parser.add_argument("files", nargs="+", type=Path, help="Markdown files to check "
+                                                             "(place them before --sources)")
     args = parser.parse_args()
 
     checked_paths = {path.resolve() for path in args.files if path.is_file()}
-    source_files = collect_sources(args.sources, checked_paths)
+    source_files = collect_sources([p for group in args.sources for p in group], checked_paths)
     if not source_files:
         print("No source files found", file=sys.stderr)
         return 1

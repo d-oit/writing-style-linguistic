@@ -1,6 +1,5 @@
-# Sample 07 — AI-assisted internal email (negative provenance example)
+# Sample 09 — Internal email draft
 
-Provenance: possibly AI-generated; not author-approved.
 Register: internal email.
 English variety: UK English.
 

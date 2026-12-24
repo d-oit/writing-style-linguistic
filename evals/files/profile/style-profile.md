@@ -12,7 +12,7 @@
 
 ## Cross-register constructions
 
-### Confirmed change first
+### Confirmed change first (public-facing update)
 
 - Linguistic feature: the sentence opens with the confirmed change and its effective date.
 - Communicative function: gives the reader the decision before the detail.

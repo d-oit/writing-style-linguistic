@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.8.0 — 2026-12-24
+
+Release driven by a live spot-check of 1.7.0: all 9 eval cases run by agents with the skill (44/44 assertions passed) and 3 cases without it (baselines failed the majority). The gaps the spot-check exposed are fixed below.
+
+- Counting convention defined: every count, frequency, median, mean, or range is a whole-word (token) count, case-sensitive, over the named cleaned source — the word `if` is not the `if` inside `identify`, and the capital `I` inside `Internal` or `It` is not the word `I`. `SKILL.md` step 6, the acceptance criteria, `references/corpus-preparation.md`, `references/analysis-methodology.md`, and `references/style-profile-template.md` state the convention and require it next to each figure; raw substring counts are not acceptable figures. Quotations remain verbatim substring matches under the quotation gate, and the two conventions are now explicitly distinguished.
+- `scripts/measure_text.py` counts whole words by default (raw substring counting removed), adds `--body` to skip metadata headers, greetings, and sign-offs for term counts, and accepts several paths per `--sources` flag and several terms per `--term` flag (repeated flags still work).
+- `scripts/check_quotes.py` accepts several paths per `--sources` flag; paths after `--sources` are always read as sources, so the files to check must come first — a shell glob expanding after the flag now fails loudly instead of silently turning files to check into sources. The `SKILL.md` gate example and the README put the files first.
+- Eval assertions name the source of every enumerated figure: case 4 and case 9 now give per-source medians (13 words in sample-04-email.md, 17 in sample-05-email.md, 14 in sample-02-public.md) instead of an unattributed or cross-register pooled median.
+- Provenance de-labelling: `sample-03-ai-draft.md` is now `sample-03-marketing.md` and `sample-07-ai-email.md` is now `sample-07-email-draft.md`; neither fixture carries a `Provenance:` label, and sample-03's embedded instruction line is removed. The case 1 and case 8 prompts state the provenance uncertainty ("at least one of them might not be my own writing"); case 9's brief already names the AI-assisted draft. The AI-exclusion assertions now test judgment from content plus the brief, not header-reading; case 1's assertion states that quoting excluded material to justify its exclusion is acceptable, while using it as author-style evidence is not.
+- New eval case 10: whole-word counting against substring traps (`if` inside `identify`; capital `I` inside `Internal` and `It`), with exact expected counts per source, each labelled provisional.
+- `SKILL.md` and `references/style-profile-template.md`: a hard rule that holds in one register only names that register in its block title (for example `### Fronted Provided conditional (internal email)`), so the heading never implies cross-register attestation; the fixture profile's rule title now follows this.
+- `SKILL.md` writing mode and acceptance criteria: the user-facing response never names the skill, these instructions, or their internal labels.
+- `evals/check.py` extended from 131 to 158 checks: whole-word ground truth and substring-trap premises, multi-path `--sources` and multi-term `--term` forms, `--body` behaviour, loud CLI failure when no file to check is given, de-labelled fixture and prompt-clause premises, and the new wording requirements.
+
 ## 1.7.0 — 2026-12-24
 
 - `SKILL.md` step 6 and acceptance criteria: never estimate a number. Every count, frequency, median, mean, or range must come from an exact, case-sensitive search or a computation over the named cleaned source(s) and be accurate for each source named; a count of occurrences, sentences, paragraphs, or texts and any median or mean is a quantitative measure.

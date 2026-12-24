@@ -2,7 +2,7 @@
 
 An evidence-based linguistic writing-style skill for AI agents. Build a register-aware profile from an author's own English corpus, then draft or revise text using documented patterns rather than generic tone imitation.
 
-**Version 1.7.0** · License: CC-BY-4.0.
+**Version 1.8.0** · License: CC-BY-4.0.
 
 ## What it does
 
@@ -69,10 +69,12 @@ python3 evals/check.py
 `scripts/check_quotes.py` is the quotation gate the skill tells agents to run. It checks every double-quoted string with an exact, case-sensitive search and compares it only against the source files named on the same line: `MISATTRIBUTED <file>:<line>` when the quote occurs only in a different supplied source, `UNATTRIBUTED <file>:<line>` when the line names no source, and `MISSING <file>:<line>` when it occurs in no supplied source. It exits non-zero on any of them:
 
 ```bash
-python3 scripts/check_quotes.py --sources corpus --sources files/corpus style-profile.md registers.md corpus-index.md review-checklist.md
+python3 scripts/check_quotes.py style-profile.md registers.md corpus-index.md review-checklist.md --sources corpus --sources files/corpus
 ```
 
-`scripts/measure_text.py` is the companion measurement helper: it prints exact per-source counts for each `--term` (case-sensitive fixed strings) and sentence-length figures (n, min, median, max), so no count or range in a profile has to be estimated:
+Put the files to check before `--sources`: paths after the flag are always read as sources, and several paths may follow one flag.
+
+`scripts/measure_text.py` is the companion measurement helper: it prints exact per-source whole-word counts for each `--term` (case-sensitive; the word `if` is not the `if` inside `identify`) and sentence-length figures (n, min, median, max), so no count or range in a profile has to be estimated. Add `--body` to skip metadata headers, greetings, and sign-offs when sources carry them:
 
 ```bash
 python3 scripts/measure_text.py --sources corpus --term Provided --term will --sentence-lengths
