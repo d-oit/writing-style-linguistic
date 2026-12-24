@@ -42,6 +42,8 @@ Check whether each register has multiple independent samples, varied topics and 
 
 Use quantitative measures (median, quantiles, frequencies) as guidance only after roughly five independent texts per register. Below that, label measures provisional. With fewer than two independent texts per register, make no hard rules. Two texts in different registers count as one text in each register, not two texts for one register: registers are never combined to reach the threshold.
 
+Even below the threshold, any count, frequency, median, or mean that is reported must be exact for the cleaned source it names, computed by a search or calculation, and never estimated. Report each source's figure separately when two sources differ, and label every figure `provisional`.
+
 ## Evidence
 
 Use short verbatim quotations and prefer contiguous spans. Use ellipses (…) only to omit whole sentences between retained spans; never join distant passages with an internal ellipsis. Never paraphrase a passage and present it as direct evidence. Pair every quotation with its source identifier from the corpus index on the same line, and check each retained span in order within that same cleaned source. Never place a quotation on a line whose only named source is a different file. Quoted word lists, spelling examples and labels follow the same rule: every quoted form must occur exactly as written, with the same case and spelling, or it must not be quoted. Name sources by their actual file names in the working directory. When a search finds no counterexample, record the absence as such rather than an attested counterexample.

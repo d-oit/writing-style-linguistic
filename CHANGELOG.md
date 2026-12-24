@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.0 — 2026-12-24
+
+- `SKILL.md` step 6 and acceptance criteria: never estimate a number. Every count, frequency, median, mean, or range must come from an exact, case-sensitive search or a computation over the named cleaned source(s) and be accurate for each source named; a count of occurrences, sentences, paragraphs, or texts and any median or mean is a quantitative measure.
+- `SKILL.md` step 7 and acceptance criteria: the literal word `provisional` is required next to every quantitative figure in every place it appears, including descriptive sections such as `## Syntax and clause structure`, not only the `## Dosage` section.
+- Added `scripts/measure_text.py`, a zero-dependency helper that prints exact per-source counts for each `--term` and sentence-length figures (n, min, median, max); `SKILL.md` tells agents to use it when present.
+- `references/style-profile-template.md` and `references/corpus-preparation.md` now require figures to be exact per source and never estimated, with each source's figure reported separately when they differ.
+- `evals/evals.json`: case 4 assertion 4 now requires exact counts and median; added case 9 with `evals/files/corpus/sample-07-ai-email.md` (an AI-assisted internal email that must be excluded while the approved emails still support the hard rule).
+- `evals/check.py` now verifies the case 9 premises and that `scripts/measure_text.py` reports exact per-source counts and sentence-length figures (131 checks).
+
 ## 1.6.0 — 2026-12-23
 
 - `scripts/check_quotes.py` now verifies source attribution, not only corpus membership. A quotation is checked only against the source file names written on its own line(s): it prints `MISATTRIBUTED <file>:<line>` when the quote occurs only in a different supplied source than the names on that line, `UNATTRIBUTED <file>:<line>` when the line names no source, and `MISSING <file>:<line>` when it occurs in no supplied source. Exit code 1 on any of these.

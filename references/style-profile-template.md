@@ -66,6 +66,8 @@ Use this block only for hard rules: features supported by at least two independe
 
 Report frequencies as observed ranges or guidance, never as mandatory quotas per paragraph. Rare markers must not be crowded together simply to make the output appear recognisable. When a register has fewer than roughly five independent texts, every figure in this section is labelled `provisional` (for example, `Fronted Provided conditional: one to two per short internal email (provisional)`), because the figures are counts over one or two texts, not distributions.
 
+Counts and ranges must be exact for each source you name: count the occurrences in the named cleaned source with an exact, case-sensitive search before writing a number, and never write a range or median that you did not compute. If two sources differ (for example one email has two occurrences of a construction and the other has none), report each source's figure separately. The literal word `provisional` is required next to every count, median, mean, or range in descriptive sections as well, not only in this section.
+
 ## Uncertain observations
 
 List every provisional observation here as a bullet, never as a `###` block: features with insufficient evidence, including a feature seen once in each of two registers. Each bullet gives the source ID and a verbatim quotation, and is labelled `provisional observation`. They remain hypotheses and must not be forced into generated text.

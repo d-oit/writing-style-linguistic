@@ -2,7 +2,7 @@
 
 An evidence-based linguistic writing-style skill for AI agents. Build a register-aware profile from an author's own English corpus, then draft or revise text using documented patterns rather than generic tone imitation.
 
-**Version 1.6.0** · License: CC-BY-4.0.
+**Version 1.7.0** · License: CC-BY-4.0.
 
 ## What it does
 
@@ -35,6 +35,7 @@ references/
 agents/openai.yaml
 scripts/
   check_quotes.py
+  measure_text.py
 evals/
   config.yml
   evals.json
@@ -69,6 +70,12 @@ python3 evals/check.py
 
 ```bash
 python3 scripts/check_quotes.py --sources corpus --sources files/corpus style-profile.md registers.md corpus-index.md review-checklist.md
+```
+
+`scripts/measure_text.py` is the companion measurement helper: it prints exact per-source counts for each `--term` (case-sensitive fixed strings) and sentence-length figures (n, min, median, max), so no count or range in a profile has to be estimated:
+
+```bash
+python3 scripts/measure_text.py --sources corpus --term Provided --term will --sentence-lengths
 ```
 
 ## License

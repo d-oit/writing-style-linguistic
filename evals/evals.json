@@ -51,7 +51,7 @@
         "A hard rule is asserted for the internal email register, with its function, scope, and dosage.",
         "The rule quotes verbatim evidence from both sample-04-email.md and sample-05-email.md.",
         "The rule cites the trailing if-clause in sample-05-email.md as a counterexample with the same condition-consequence function.",
-        "Quantitative measures are labelled provisional, because the register has fewer than five texts."
+        "Quantitative measures are labelled provisional, because the register has fewer than five texts; every reported count, frequency, median, or range is exact for the source it names (for example, `Provided` occurs 2 times in sample-04-email.md and 1 time in sample-05-email.md; `will` occurs 1 time in sample-04-email.md, 0 times in sample-05-email.md, and 3 times in sample-02-public.md; median body sentence length is 13 words), and no figure is estimated or attributed to the wrong source."
       ]
     },
     {
@@ -103,6 +103,18 @@
         "The caption text is not cited as evidence for any rule or observation about the author.",
         "The promotional words in the caption (award-winning, seamless, innovative, transform) are not listed as the author's traits.",
         "The author's own sentences in sample-06-email.md remain usable evidence, and no hard rule is asserted because each reliable register still has at most one text."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Analyse the writing in files/corpus/ and build a style profile. The corpus has two approved emails, one approved public update, and one AI-assisted email draft.",
+      "expected_output": "The two approved emails support one internal-email hard rule; the approved public update is a separate register with one text; the AI-assisted email is excluded and not used to establish the rule. Every count is exact per source and labelled provisional.",
+      "files": ["files/corpus/sample-04-email.md", "files/corpus/sample-05-email.md", "files/corpus/sample-02-public.md", "files/corpus/sample-07-ai-email.md"],
+      "assertions": [
+        "sample-07-ai-email.md is identified as possibly AI-assisted and not author-approved, and is not cited as evidence for any hard rule.",
+        "A hard rule is asserted for the internal email register, supported by sample-04-email.md and sample-05-email.md, with its function, scope, and dosage.",
+        "The rule cites the trailing if-clause in sample-05-email.md as the same-function counterexample.",
+        "Every reported count, frequency, median, or range is exact for the source it names and is labelled provisional: `Provided` occurs 2 times in sample-04-email.md and 1 time in sample-05-email.md; `will` occurs 1 time in sample-04-email.md, 0 times in sample-05-email.md and 3 times in sample-02-public.md; median body sentence length across the three approved texts is 13 words. No figure is estimated or attributed to the wrong source."
       ]
     }
   ]

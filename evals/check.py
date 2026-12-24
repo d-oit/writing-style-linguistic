@@ -217,6 +217,48 @@ def main() -> int:
         report.check(all(n < 2 for n in case8_counts.values()),
                      "case 8 premise: no register has two reliable texts", str(case8_counts))
 
+    # Case 9 adds an AI-assisted email to the case 4 corpus.
+    if 9 in by_id:
+        approved = [p for p in corpus if p.name in {
+            "sample-04-email.md", "sample-05-email.md", "sample-02-public.md"}]
+        ai_email = corpus_dir / "sample-07-ai-email.md"
+        report.check(ai_email.is_file() and provenance(ai_email.read_text(encoding="utf-8")) == "uncertain",
+                     "case 9 premise: sample-07-ai-email.md exists and is uncertain provenance")
+        report.check(register(ai_email.read_text(encoding="utf-8")) == "email" if ai_email.is_file() else False,
+                     "case 9 premise: sample-07-ai-email.md is an internal email")
+        report.check(reliable_by_register(approved).get("email", 0) == 2,
+                     "case 9 premise: two approved emails support the hard rule",
+                     str(reliable_by_register(approved)))
+        s4 = (corpus_dir / "sample-04-email.md").read_text(encoding="utf-8")
+        s5 = (corpus_dir / "sample-05-email.md").read_text(encoding="utf-8")
+        s2 = (corpus_dir / "sample-02-public.md").read_text(encoding="utf-8")
+        report.check(s4.count("Provided") == 2 and s5.count("Provided") == 1,
+                     "case 9 premise: Provided occurs twice in sample-04 and once in sample-05")
+        report.check(s4.count("will") == 1 and s5.count("will") == 0 and s2.count("will") == 3,
+                     "case 9 premise: will counts per source")
+        report.check(any("if the team prefers it" in p.read_text(encoding="utf-8") for p in approved),
+                     "case 9 premise: trailing-if counterexample is attested")
+
+    measure_script = root / "scripts" / "measure_text.py"
+    report.check(measure_script.is_file(), "scripts/measure_text.py exists")
+    if measure_script.is_file():
+        result = subprocess.run(
+            [sys.executable, str(measure_script),
+             "--sources", str(corpus_dir / "sample-04-email.md"),
+             "--sources", str(corpus_dir / "sample-05-email.md"),
+             "--sources", str(corpus_dir / "sample-02-public.md"),
+             "--term", "Provided", "--term", "will", "--sentence-lengths"],
+            capture_output=True, text=True)
+        report.check(result.returncode == 0
+                     and "sample-04-email.md: 'Provided' = 2 'will' = 1" in result.stdout
+                     and "sample-05-email.md: 'Provided' = 1 'will' = 0" in result.stdout
+                     and "sample-02-public.md: 'Provided' = 0 'will' = 3" in result.stdout,
+                     "scripts/measure_text.py reports exact per-source counts",
+                     (result.stdout or result.stderr).strip()[-300:])
+        report.check("sentences all: n=11 min=7 median=13 max=19" in result.stdout,
+                     "scripts/measure_text.py reports exact sentence-length figures",
+                     (result.stdout or result.stderr).strip()[-300:])
+
     for field in REQUIRED_RULE_FIELDS:
         report.check(all(field in r for r in rules), f"every hard rule states {field.rstrip(':')}")
     report.check(all(not re.search(r"Counterexamples:\s*$", r, re.MULTILINE) for r in rules),
