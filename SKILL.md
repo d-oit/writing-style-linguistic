@@ -3,7 +3,7 @@ name: writing-style-linguistic
 description: "Build an evidence-based, register-aware profile of a person's English writing from their own corpus, then write or revise text in that documented style. Use when asked to analyse my writing style, build a style profile, write in my style, or update my style profile."
 license: CC-BY-4.0
 metadata:
-  version: 1.8.2
+  version: 1.8.3
   author: d-oit <d-oit@users.noreply.github.com>
   tags: [writing, style-analysis, linguistics, editing, text-generation]
 ---
@@ -46,7 +46,7 @@ Read these references in order:
 Then:
 
 1. Record provenance, genre, audience, purpose, date, approval status, and (where known) English variety for every source.
-2. Separate confidently human-written and explicitly author-edited/approved texts from possibly AI-assisted or uncertain material. Record every uncertain text in the corpus index with its provenance class, and keep it out of `registers.md` and out of profile evidence: never model an uncertain text as its own register or profile its traits as style observations; it may appear only as explicitly labelled corroboration of an existing rule. Classification-basis observations about an uncertain text may appear in the corpus index only, explicitly labelled as classification context — never as style evidence.
+2. Separate confidently human-written and explicitly author-edited/approved texts from possibly AI-assisted or uncertain material. Record every uncertain text in the corpus index with its provenance class, and keep it out of `registers.md` and out of profile evidence: never model an uncertain text as its own register or profile its traits as style observations; it may appear only as explicitly labelled corroboration of an existing rule. Classification-basis observations about an uncertain text may appear in the corpus index, and elsewhere only as explicitly labelled exclusion context (for example when justifying why the text is excluded) — never as style evidence.
 3. Remove quotations, prompts, briefs, copied passages, tables, metadata, boilerplate, and other third-party material before analysing authorial style.
 4. Analyse by communicative situation and register. Do not average unlike genres into one profile, and never pool counts, medians, or ranges across registers — report each register's figures separately.
 5. Examine English-specific morphology, lexical choice, phrase and clause structure, syntax, tense/aspect, modality, voice, cohesion, information structure, and pragmatics.

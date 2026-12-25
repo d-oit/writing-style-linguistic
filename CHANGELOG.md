@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.3 — 2026-12-25
+
+- Wording softening after the 1.8.2 live verification flagged a consistent pattern: `SKILL.md` step 2 and `references/corpus-preparation.md` now allow classification-basis observations about an uncertain (class 3) text in the corpus index **and elsewhere only as explicitly labelled exclusion context** (for example when justifying why the text is excluded) — never as style evidence. The previous "corpus index only" phrasing was stricter than natural agent behaviour; the 1.8.2 verification runs passed all assertions either way. `evals/check.py` wording check updated (still 164 checks).
+
 ## 1.8.2 — 2026-12-25
 
 Hardening of gray-zone notes logged during the 1.8.1 full benchmark and the blog dogfood:

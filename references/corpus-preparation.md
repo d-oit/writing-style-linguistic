@@ -9,7 +9,7 @@ Assign every source to one class before analysis:
 3. Possibly AI-assisted or uncertain in origin.
 4. Third-party material: quotations, prompts, briefs, tables, transcripts, metadata, boilerplate, or automatically inserted content.
 
-Only classes 1 and 2 may establish new hard style rules. Class 3 may corroborate existing rules. Remove class 4 from personal-style analysis. A class 3 text is recorded in the corpus index with its provenance class and is never modelled as a register or profiled with style observations of its own; it may appear in the profile only as explicitly labelled corroboration of an existing rule. Classification-basis observations about a class 3 text may appear in the corpus index only, explicitly labelled as classification context.
+Only classes 1 and 2 may establish new hard style rules. Class 3 may corroborate existing rules. Remove class 4 from personal-style analysis. A class 3 text is recorded in the corpus index with its provenance class and is never modelled as a register or profiled with style observations of its own; it may appear in the profile only as explicitly labelled corroboration of an existing rule. Classification-basis observations about a class 3 text may appear in the corpus index, and elsewhere only as explicitly labelled exclusion context (for example when justifying exclusion) — never as style evidence.
 
 ## Metadata per source
 

@@ -389,8 +389,8 @@ def main() -> int:
                  "corpus-preparation mandates whole-word counts")
     report.check("never modelled as a register" in corpus_prep,
                  "corpus-preparation keeps class 3 texts out of registers and observations")
-    report.check("classification context" in skill_text and "classification context" in corpus_prep,
-                 "1.8.2: classification-basis observations confined to the corpus index")
+    report.check("exclusion context" in skill_text and "exclusion context" in corpus_prep,
+                 "1.8.3: classification basis allowed as labelled exclusion context outside the index")
     methodology = (root / "references" / "analysis-methodology.md").read_text(encoding="utf-8")
     report.check("whole-word" in methodology,
                  "analysis-methodology mandates whole-word counts")
