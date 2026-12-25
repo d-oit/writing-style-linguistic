@@ -2,7 +2,7 @@
 
 An evidence-based linguistic writing-style skill for AI agents. Build a register-aware profile from an author's own English corpus, then draft or revise text using documented patterns rather than generic tone imitation.
 
-**Version 1.8.1** · License: CC-BY-4.0.
+**Version 1.8.2** · License: CC-BY-4.0.
 
 ## What it does
 
@@ -58,7 +58,7 @@ The profile explicitly records English variety (US, UK, Canadian, Australian, or
 
 ## Evaluation
 
-Use the repeatable cases in `evals/evals.json` and the validators documented for your agent platform. Evaluation output should include the corpus revision, skill revision, validator version, and limitations.
+Use the repeatable cases in `evals/evals.json` and the validators documented for your agent platform. Evaluation output should include the corpus revision, skill revision, validator version, and limitations. `evals/BENCHMARK.md` records the live 1.8.1 benchmark (49/49 assertions, with no-skill baselines) and how to reproduce it.
 
 `evals/check.py` runs the static checks without any model calls: it validates `evals.json`, confirms every named fixture exists, checks each case's premise holds in the fixtures (for example, case 1 has no register with two reliable texts), and verifies that every quotation in the profile fixtures is a contiguous verbatim span of its cited source.
 

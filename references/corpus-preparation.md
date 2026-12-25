@@ -9,7 +9,7 @@ Assign every source to one class before analysis:
 3. Possibly AI-assisted or uncertain in origin.
 4. Third-party material: quotations, prompts, briefs, tables, transcripts, metadata, boilerplate, or automatically inserted content.
 
-Only classes 1 and 2 may establish new hard style rules. Class 3 may corroborate existing rules. Remove class 4 from personal-style analysis. A class 3 text is recorded in the corpus index with its provenance class and is never modelled as a register or profiled with style observations of its own; it may appear in the profile only as explicitly labelled corroboration of an existing rule.
+Only classes 1 and 2 may establish new hard style rules. Class 3 may corroborate existing rules. Remove class 4 from personal-style analysis. A class 3 text is recorded in the corpus index with its provenance class and is never modelled as a register or profiled with style observations of its own; it may appear in the profile only as explicitly labelled corroboration of an existing rule. Classification-basis observations about a class 3 text may appear in the corpus index only, explicitly labelled as classification context.
 
 ## Metadata per source
 
@@ -42,7 +42,7 @@ Check whether each register has multiple independent samples, varied topics and 
 
 Use quantitative measures (median, quantiles, frequencies) as guidance only after roughly five independent texts per register. Below that, label measures provisional. With fewer than two independent texts per register, make no hard rules. Two texts in different registers count as one text in each register, not two texts for one register: registers are never combined to reach the threshold.
 
-Even below the threshold, any count, frequency, median, or mean that is reported must be exact for the cleaned source it names, computed by a search or calculation, and never estimated. Counts are whole-word (token) counts, case-sensitively — the word `if` is not the `if` inside `identify`, and the capital `I` inside `Internal` is not the word `I` — and the convention is stated next to the figure or in the method note; raw substring counts are not acceptable figures. Report each source's figure separately when two sources differ, and label every figure `provisional`.
+Even below the threshold, any count, frequency, median, or mean that is reported must be exact for the cleaned source it names, computed by a search or calculation, and never estimated. Counts are whole-word (token) counts, case-sensitively — the word `if` is not the `if` inside `identify`, and the capital `I` inside `Internal` is not the word `I` — and the convention is stated next to the figure or in a method note in the same file; raw substring counts are not acceptable figures. Never pool figures across registers or sources into one combined number, and when a figure is computed over a cleaned copy, name the cleaned file or state the original-to-cleaned mapping next to it. Report each source's figure separately when two sources differ, and label every figure `provisional`.
 
 ## Evidence
 

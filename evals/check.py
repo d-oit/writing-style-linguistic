@@ -375,6 +375,10 @@ def main() -> int:
     report.check("never model an uncertain text as its own register" in skill_text
                  and "never modelled as a register" in skill_text,
                  "SKILL.md keeps uncertain texts out of registers and profile evidence")
+    report.check("never pool counts" in skill_text and "one pooled figure" in skill_text,
+                 "1.8.2: no pooling of figures across registers")
+    report.check("name the cleaned file" in skill_text and "does not cover figures in another" in skill_text,
+                 "1.8.2: cleaned-copy figure attribution and per-file convention statements")
     report.check("not modelled as a register" in " ".join(by_id[1]["assertions"])
                  and "not modelled as a register" in " ".join(by_id[8]["assertions"]),
                  "cases 1 and 8 pin the uncertain-text register rule in their assertions")
@@ -385,6 +389,8 @@ def main() -> int:
                  "corpus-preparation mandates whole-word counts")
     report.check("never modelled as a register" in corpus_prep,
                  "corpus-preparation keeps class 3 texts out of registers and observations")
+    report.check("classification context" in skill_text and "classification context" in corpus_prep,
+                 "1.8.2: classification-basis observations confined to the corpus index")
     methodology = (root / "references" / "analysis-methodology.md").read_text(encoding="utf-8")
     report.check("whole-word" in methodology,
                  "analysis-methodology mandates whole-word counts")

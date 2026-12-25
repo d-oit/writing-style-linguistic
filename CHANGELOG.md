@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.8.2 — 2026-12-25
+
+Hardening of gray-zone notes logged during the 1.8.1 full benchmark and the blog dogfood:
+
+- `SKILL.md` step 4 and the analysis acceptance criteria: never pool counts, medians, or ranges across registers into one combined figure — report each register's figures separately (a benchmark run had added an "all texts combined" sum row).
+- `SKILL.md` step 6 and the exactness acceptance criterion: a figure computed over a cleaned copy must name the cleaned file or state the original-to-cleaned mapping next to it — never attribute a cleaned-copy figure to the raw file without disclosure.
+- `SKILL.md` step 6: the whole-word counting convention must be stated next to the figure or in a method note in the same file — a convention stated in one file does not cover figures in another.
+- `SKILL.md` step 2 and `references/corpus-preparation.md`: classification-basis observations about an uncertain (class 3) text may appear in the corpus index only, explicitly labelled as classification context — never as style evidence.
+- `references/corpus-preparation.md` quantitative paragraph updated to match (no pooling, cleaned-copy naming, per-file convention statement).
+- `evals/check.py` extended to 164 checks with wording checks for all four clarifications.
+
 ## 1.8.1 — 2026-12-24
 
 - Class-3 (uncertain-provenance) handling clarified after the 1.8.0 verification run profiled an uncertain text as a full third register: `SKILL.md` analysis step 2, the `registers.md` artefact rule, and the analysis acceptance criteria now state that every uncertain text is recorded in the corpus index with its provenance class and is never modelled as a register or profiled with style observations of its own — it may appear only as explicitly labelled corroboration of an existing rule. `references/corpus-preparation.md` states the same rule for class 3.
