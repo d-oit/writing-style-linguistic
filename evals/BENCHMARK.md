@@ -75,3 +75,25 @@ Every quantitative figure in every artefact was re-verified exact against
 
 Raw run outputs from this benchmark are not shipped in the repo; the method above
 reproduces them.
+
+## Real-corpus dogfooding (methodological summary)
+
+Beyond the synthetic suite, the skill was dogfooded on real public corpora with
+author-confirmed provenance, using the same live-agent method:
+
+- A 44-text technical blog and project-page corpus: the skill separated 5
+  registers, asserted 6 hard rules with exact per-source dosages, and passed the
+  quotation gate 84/84. Provenance confirmations from the author were applied
+  (12 previously uncertain texts reclassified as author-approved).
+- A 98-text corpus of commit messages and issue/PR texts: 3–4 registers
+  separated, 10–11 hard rules across two passes, quotation gates 96/96 and
+  148/148; automated material (merge commits, bot PRs, machine-generated
+  trailers) was excluded from evidence, and one author-confirmed text was
+  reclassified from uncertain to approved.
+- Four writing-mode drafts across four registers (quick tip, tutorial, curated
+  list, project page): every draft preserved all supplied facts with zero
+  invented facts, links, dates, or promises; documented rules were applied where
+  facts allowed and not forced where facts were missing.
+
+Personal style content and provenance judgments from these runs are deliberately
+not published here; only skill-performance metrics are recorded.
